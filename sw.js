@@ -1,5 +1,9 @@
-const V='rachasap-v3';
+const V='rachasap-v4';
 const FILES=["./", "index.html", "manifest.webmanifest", "icons-icon-192.png", "icons-icon-512.png", "icons-apple-touch-icon.png", "img-ayutthaya.jpg", "img-credits.json", "img-ex-elephant.jpg", "img-ex-palace.jpg", "img-ex-ship.jpg", "img-o-armchair.jpg", "img-o-bed.jpg", "img-o-blanket.jpg", "img-o-earring.jpg", "img-o-eyeglasses.jpg", "img-o-pillow.jpg", "img-o-ring.jpg", "img-o-socks.jpg", "img-q.jpg", "img-w-banana.jpg", "img-w-buffalo.jpg", "img-w-casts.jpg", "img-w-cow.jpg", "img-w-dog.jpg", "img-w-eat.jpg", "img-w-eel.jpg", "img-w-gourami.jpg", "img-w-kapi.jpg", "img-w-mimosa.jpg", "img-w-pig.jpg", "img-w-plara.jpg", "img-w-pumpkin.jpg", "img-w-rat.jpg", "img-w-rock.jpg", "img-w-watermelon.jpg", "fonts-FCVision-Bold.woff2", "fonts-FCVision-Medium.woff2", "fonts-FCVision-Regular.woff2", "fonts-FCVision-SemiBold.woff2"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{if(res.ok&&new URL(e.request.url).origin===location.origin){const cp=res.clone();caches.open(V).then(c=>c.put(e.request,cp));}return res;}).catch(()=>caches.match('index.html'))));});
+const isPage=u=>{const p=new URL(u).pathname;return p.endsWith('/')||p.endsWith('index.html')};
+async function fresh(u){const r=await fetch(u+(u.includes('?')?'&':'?')+'_='+Date.now(),{cache:'reload'});if(!r.ok)throw 0;return r}
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);await Promise.all(FILES.map(async f=>{const u=new URL(f,self.registration.scope).href;try{await c.put(u,await fresh(u))}catch(_){}}));await self.skipWaiting()})())});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;
+if(q.mode==='navigate'||isPage(q.url)){e.respondWith(fresh(q.url.split('#')[0]).then(r=>{const cp=r.clone();caches.open(V).then(c=>c.put(new URL(isPage(q.url)?'index.html':q.url,self.registration.scope).href,cp));return r}).catch(()=>caches.match(new URL('index.html',self.registration.scope).href)));return}
+e.respondWith(caches.match(q,{ignoreSearch:true}).then(r=>r||fetch(q).then(res=>{if(res.ok&&new URL(q.url).origin===location.origin){const cp=res.clone();caches.open(V).then(c=>c.put(q,cp))}return res})))});
