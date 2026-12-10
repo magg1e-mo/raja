@@ -1,4 +1,4 @@
-const V='rachasap-v4';
+const V='rachasap-v5';
 const FILES=["./", "index.html", "manifest.webmanifest", "icons-icon-192.png", "icons-icon-512.png", "icons-apple-touch-icon.png", "img-ayutthaya.jpg", "img-credits.json", "img-ex-elephant.jpg", "img-ex-palace.jpg", "img-ex-ship.jpg", "img-o-armchair.jpg", "img-o-bed.jpg", "img-o-blanket.jpg", "img-o-earring.jpg", "img-o-eyeglasses.jpg", "img-o-pillow.jpg", "img-o-ring.jpg", "img-o-socks.jpg", "img-q.jpg", "img-w-banana.jpg", "img-w-buffalo.jpg", "img-w-casts.jpg", "img-w-cow.jpg", "img-w-dog.jpg", "img-w-eat.jpg", "img-w-eel.jpg", "img-w-gourami.jpg", "img-w-kapi.jpg", "img-w-mimosa.jpg", "img-w-pig.jpg", "img-w-plara.jpg", "img-w-pumpkin.jpg", "img-w-rat.jpg", "img-w-rock.jpg", "img-w-watermelon.jpg", "fonts-FCVision-Bold.woff2", "fonts-FCVision-Medium.woff2", "fonts-FCVision-Regular.woff2", "fonts-FCVision-SemiBold.woff2"];
 const isPage=u=>{const p=new URL(u).pathname;return p.endsWith('/')||p.endsWith('index.html')};
 async function fresh(u){const r=await fetch(u+(u.includes('?')?'&':'?')+'_='+Date.now(),{cache:'reload'});if(!r.ok)throw 0;return r}
