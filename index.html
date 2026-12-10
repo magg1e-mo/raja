@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAJA · ราชาศัพท์และคำสุภาพ</title><meta name="apple-mobile-web-app-title" content="RAJA"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#F4EDE0">
+<meta name="claude:search" content="สไลด์นำเสนอการสอนเรื่องราชาศัพท์และคำสุภาพ สำหรับวิชาภาษาไทย เปิดเป็นเว็บแอปเต็มจอได้ คลิกหรือกดลูกศรเพื่อแสดงเนื้อหาทีละส่วนและเปลี่ยนหน้าแบบมีแอนิเมชัน โทนสีครีม มินิมอล มีบันไดลำดับชั้น ตารางคำนามและคำกริยาตามชั้นบุคคล แผนภาพหมวดราชตระกูลและอวัยวะ การ์ดพลิกทายคำ และแบบทบทวน คล้ายสไลด์ PowerPoint หรือ Keynote บนเว็บ">
+<meta name="theme-color" content="#F4EDE0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>(function(){var d=document.documentElement;d.classList.add('js');
+var h=location.hostname,own=/github\.io$/.test(h)||h==='localhost'||h==='127.0.0.1';
+var w={400:'Regular',500:'Medium',600:'SemiBold',700:'Bold'},c='';
+for(var k in w){c+='@font-face{font-family:"FC Vision";font-style:normal;font-weight:'+k+';font-display:swap;src:local("FCVision-'+w[k]+'")'+(own?',url("fonts-FCVision-'+w[k]+'.woff2") format("woff2")':'')+'}';}
+var s=document.createElement('style');s.textContent=c;document.head.appendChild(s);
+if(!own){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap';document.head.appendChild(l);}
+if(/github\.io$/.test(h)){var m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.appendChild(m);
+var a=document.createElement('link');a.rel='apple-touch-icon';a.href='icons-apple-touch-icon.png';document.head.appendChild(a);}
+})();</script>
+<style>
+/* VOICE   calm classroom deck on a formal subject: cream paper, fine gold detail, lots of air
+   IDEA    a cream court notebook: every slide is a page with a gold hairline border and corner ornaments
+   PICTURE the ladder of rank - the same meaning climbs to a different word at each step
+   COLOUR  cream ground, warm ink, antique gold; register colours: royal indigo, monk saffron, polite sage
+   TYPE    FC Vision throughout (Anuphan as fallback)
+   LAYOUT  fixed 16:9 page (1600x900) scaled to fit any screen; content sits inside the gold frame */
+:root{--bg:#F4EDE0;--paper:#FBF7EF;--ink:#2C2521;--ink2:#6B5F55;--line:#E2D5BF;--gold:#9C7329;--gold2:#D6B877;--gold3:#F0E2C1;--royal:#2E3B68;--royal3:#E4E7F1;--saff:#B2621F;--saff3:#F6E3CC;--sage:#56724F;--sage3:#E3EADB;--rose:#A33E4A;--rose3:#F4DADC;--f:"FC Vision","Anuphan","Sukhumvit Set","Noto Sans Thai",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#E7DDCB;font-family:var(--f);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;transform:scale(var(--s,1));background:var(--bg);overflow:hidden;user-select:none;-webkit-user-select:none}
+.pg{position:absolute;inset:22px;border:1px solid var(--gold2);pointer-events:none;z-index:6}
+.pg::after{content:"";position:absolute;inset:5px;border:1px solid rgba(214,184,119,.45)}
+.orn{position:absolute;width:28px;height:28px;z-index:7;pointer-events:none;color:var(--gold)}
+.orn svg{display:block;width:100%;height:100%}
+.orn.o-tl{left:9px;top:9px}.orn.o-tr{right:9px;top:9px}.orn.o-bl{left:9px;bottom:9px}.orn.o-br{right:9px;bottom:9px}
+.foot{position:absolute;bottom:11px;z-index:7;font-size:17px;line-height:22px;color:var(--ink2);background:var(--bg);padding:0 12px}
+#ftl{left:70px}#pno{right:70px;font-weight:600;color:var(--gold)}
+#prog{position:absolute;left:22px;top:22px;height:3px;width:0;background:var(--gold);z-index:7;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+#sweep{position:absolute;top:0;bottom:0;left:100%;width:3px;background:linear-gradient(var(--gold3),var(--gold) 30%,var(--gold) 70%,var(--gold3));z-index:5;opacity:0;pointer-events:none}
+#sweep.go{animation:sweep .9s cubic-bezier(.65,0,.35,1) both}
+@keyframes sweep{0%{left:100%;opacity:1}99%{opacity:1}100%{left:0;opacity:0}}
+
+/* slides */
+.slide{position:absolute;inset:0;padding:64px 80px 70px;display:flex;flex-direction:column}
+.js .slide{visibility:hidden;opacity:0}
+html:not(.js) .slide:not(:first-of-type){display:none}
+.js .slide.cur,.js .slide.out{visibility:visible;opacity:1}
+.slide.cur{z-index:2}.slide.out{z-index:1}
+.slide.e-0{animation:fadeIn .6s ease both}
+.slide.e-f{animation:inF .75s cubic-bezier(.2,.8,.2,1) both}
+.slide.e-b{animation:inB .75s cubic-bezier(.2,.8,.2,1) both}
+.slide.e-w{animation:wipe .9s cubic-bezier(.65,0,.35,1) both;z-index:3}
+.slide.o-f{animation:outF .55s ease both}
+.slide.o-b{animation:outB .55s ease both}
+.slide.o-w{animation:none}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes inF{from{opacity:0;transform:translateX(64px)}to{opacity:1;transform:none}}
+@keyframes inB{from{opacity:0;transform:translateX(-64px)}to{opacity:1;transform:none}}
+@keyframes outF{to{opacity:0;transform:translateX(-48px)}}
+@keyframes outB{to{opacity:0;transform:translateX(48px)}}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.slide.e-f .rise,.slide.e-w .rise,.slide.e-0 .rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 90ms + 140ms)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* builds: elements with data-b appear one group per click */
+.js [data-b]{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0) * 70ms)}
+.js [data-b]:not(.flip):not(.keep):not(.on){opacity:0;transform:translateY(22px)}
+.js [data-b][data-fx=pop]:not(.keep):not(.on){transform:scale(.9)}
+.js [data-b][data-fx=left]:not(.keep):not(.on){transform:translateX(-40px)}
+.js [data-b][data-fx=right]:not(.keep):not(.on){transform:translateX(40px)}
+.js [data-b][data-fx=down]:not(.keep):not(.on){transform:translateY(-26px)}
+.js [data-b][data-fx=fade]:not(.keep):not(.on){transform:none}
+.js [data-b].on{opacity:1;transform:none}
+.ld{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s ease .15s}
+html:not(.js) .ld,.on .ld,.on.ld{stroke-dashoffset:0}
+.noanim,.noanim *{transition:none!important;animation:none!important}
+
+/* type */
+.h{font-size:48px;line-height:1.24;font-weight:700;margin:0;letter-spacing:-.005em;text-wrap:balance}
+.h .no{color:var(--gold);font-weight:600;margin-right:.3em}
+.lead{font-size:26px;line-height:1.55;color:var(--ink2);margin:8px 0 0;max-width:1340px;text-wrap:pretty}
+.src{font-size:18px;line-height:1.4;color:var(--ink2);margin-top:auto;padding-top:14px}
+.k{color:var(--gold);font-weight:600}.kr{color:var(--royal);font-weight:600}.ks{color:var(--saff);font-weight:600}.kg{color:var(--sage);font-weight:600}.kx{color:var(--rose);font-weight:600}
+.tagp{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:600;padding:6px 18px;border-radius:999px;background:var(--gold3);color:var(--gold)}
+.chip{display:inline-flex;align-items:center;padding:4px 16px;border-radius:999px;background:var(--gold3);font-weight:500;white-space:nowrap}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.hint{font-size:20px;color:var(--ink2);display:inline-flex;align-items:center;gap:8px}
+.hint::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold2)}
+.ic{display:inline-block;vertical-align:middle}
+.bok,.bno{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;flex:none;color:#fff}
+.bok{background:var(--sage)}.bno{background:var(--rose)}
+.bok svg,.bno svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* flip cards */
+.flip{display:block;position:relative;border:0;padding:0;background:none;perspective:1100px;cursor:pointer;text-align:center}
+.flip .fi{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border:1px solid var(--line)}
+.flip .fa{background:var(--paper)}
+.flip .fb{transform:rotateY(180deg);background:var(--gold3);border-color:var(--gold2)}
+.flip:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:20px}
+.allbtn{border:1px solid var(--gold2);background:var(--paper);border-radius:999px;padding:8px 20px;font-size:20px;cursor:pointer;color:var(--gold);font-weight:600}
+.allbtn:hover{background:var(--gold3)}
+
+/* chrome outside the page */
+#ui{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:5px;border-radius:999px;background:rgba(44,37,33,.86);color:#F4EDE0;z-index:20;opacity:.28;transition:opacity .3s}
+body.ui #ui,#ui:hover,#ui:focus-within{opacity:1}
+body.fs:not(.ui) #ui{opacity:0}
+body.fs:not(.ui){cursor:none}
+#ui button{width:44px;height:44px;border:0;border-radius:999px;background:transparent;display:grid;place-items:center;cursor:pointer}
+#ui button:hover{background:rgba(255,255,255,.14)}
+#ui button:focus-visible{outline:2px solid var(--gold2);outline-offset:-2px}
+#ui svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#cnt{min-width:92px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#dots{display:flex;gap:5px;align-items:center;padding:0 8px 0 2px;font-size:14px;white-space:nowrap}
+#dots i{width:7px;height:7px;border-radius:50%;background:rgba(244,237,224,.3)}
+#dots i.on{background:var(--gold2)}
+#dots:empty{display:none}
+#menu{position:fixed;inset:0;background:rgba(36,30,26,.42);z-index:30;display:none}
+#menu.open{display:block}
+#menu .pn{position:absolute;right:0;top:0;bottom:0;width:min(470px,94vw);background:var(--paper);overflow:auto;padding:20px 18px 40px;box-shadow:-1px 0 0 var(--line);user-select:text}
+#menu .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 8px}
+#menu h3{font-size:24px;margin:0}
+#menu .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:22px}
+#menu .help{font-size:15px;line-height:1.6;color:var(--ink2);background:var(--bg);border-radius:12px;padding:10px 14px;margin:0 4px 14px}
+#menu .help b{color:var(--ink)}
+#menu ol{list-style:none;margin:0;padding:0}
+#menu li.sec{font-size:14px;font-weight:600;color:var(--gold);padding:14px 12px 4px}
+#menu li button{display:flex;gap:12px;width:100%;text-align:left;padding:9px 12px;border:0;background:none;border-radius:10px;font-size:17px;line-height:1.4;cursor:pointer;color:var(--ink)}
+#menu li button span{color:var(--gold);min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu li button:hover{background:var(--bg)}
+#menu li.cur button{background:var(--gold3);font-weight:600}
+#menu .cred{font-size:13px;line-height:1.6;color:var(--ink2);margin:18px 6px 0}
+#menu .cred a{color:var(--gold)}
+#rot{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:25;display:none;align-items:center;gap:10px;background:rgba(44,37,33,.9);color:#F4EDE0;border-radius:14px;padding:8px 8px 8px 16px;font-size:15px;width:max-content;max-width:94vw}
+#rot button{border:0;background:rgba(255,255,255,.15);border-radius:10px;width:36px;height:36px;cursor:pointer}
+body.portrait #rot{display:flex}
+body.portrait.rotok #rot{display:none}
+
+
+.s-title .ttl{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 800px;gap:36px;align-items:stretch;padding-bottom:6px}
+.ttlL{display:flex;flex-direction:column;justify-content:center}
+.ttlR{display:flex;flex-direction:column;justify-content:flex-end}
+.s-title h1{font-size:104px;line-height:1.1;font-weight:700;margin:0;letter-spacing:-.01em}
+.s-title h1 em{font-style:normal;color:var(--gold)}
+.ttlS{font-size:34px;line-height:1.45;color:var(--ink2);margin:24px 0 0}
+.ttlM{display:inline-block;margin:30px 0 4px;font-size:24px;color:var(--gold);font-weight:600;border-top:2px solid var(--gold2);padding-top:12px}
+.stair{display:flex;align-items:flex-end;gap:12px;height:560px;border-bottom:3px solid var(--gold);padding:0 6px}
+.st{flex:1;height:var(--h);border-radius:18px 18px 0 0;background:var(--paper);border:1px solid var(--line);border-bottom:0;display:flex;flex-direction:column;align-items:center;padding-top:24px;gap:2px;transform-origin:bottom}
+.st b{font-size:36px;font-weight:700;line-height:1.3}
+.st span{font-size:20px;color:var(--ink2)}
+.st.sg{background:var(--sage3);border-color:#CBD8C2}.st.sg b{color:var(--sage)}
+.st.sf{background:var(--saff3);border-color:#EDCFAE}.st.sf b{color:var(--saff)}
+.st.ry{background:var(--royal);border-color:var(--royal)}.st.ry b{color:var(--gold3)}.st.ry span{color:#C9CFE3}
+.slide.e-0 .st,.slide.e-f .st,.slide.e-b .st{animation:grow .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*130ms + 250ms)}
+@keyframes grow{from{transform:scaleY(.15);opacity:0}to{transform:none;opacity:1}}
+.stcap{font-size:21px;color:var(--ink2);margin:14px 0 0;text-align:center}
+
+.s-q .qw{flex:1;display:grid;grid-template-columns:470px minmax(0,1fr);gap:64px;align-items:center}
+.medal{width:440px;height:440px;position:relative;display:grid;place-items:center}
+.medal svg{position:absolute;inset:0;width:100%;height:100%}
+.medal b{position:relative;font-size:250px;line-height:1;color:var(--gold);font-weight:700;margin-top:-20px}
+.qph{width:440px;height:440px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 10px var(--bg),0 0 0 11px var(--gold2)}
+.qh{font-size:60px;line-height:1.28;font-weight:700;margin:22px 0 0;text-wrap:balance}
+.qthink{margin-top:34px;border-top:1px solid var(--line);padding-top:24px}
+.qthink h4{margin:0 0 14px;font-size:24px;color:var(--gold);font-weight:600}
+.qrow{display:flex;gap:12px;flex-wrap:wrap}
+.qrow .chip{font-size:26px;padding:8px 22px;background:var(--paper);border:1px solid var(--line)}
+.qthink p{font-size:28px;margin:16px 0 0;line-height:1.5}
+
+.s-reg .reg{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:end;margin-top:22px}
+.rc{height:var(--h);border-radius:22px 22px 0 0;background:var(--paper);border:1px solid var(--line);border-bottom:5px solid;padding:26px 28px;display:flex;flex-direction:column;gap:16px}
+.rc.sg{border-bottom-color:var(--sage)}.rc.sf{border-bottom-color:var(--saff)}.rc.ry{border-bottom-color:var(--royal)}
+.rh b{display:block;font-size:34px;font-weight:700;line-height:1.3}
+.rh span{display:block;font-size:21px;line-height:1.45;color:var(--ink2);margin-top:4px}
+.rc.sg .rh b{color:var(--sage)}.rc.sf .rh b{color:var(--saff)}.rc.ry .rh b{color:var(--royal)}
+.rp{background:var(--bg);border-radius:16px;padding:12px 20px}
+.rp b{display:block;font-size:46px;font-weight:700;line-height:1.25}
+.rp span{font-size:22px;color:var(--ink2)}
+
+.eq{display:flex;align-items:center;gap:20px;margin:26px 0 24px;flex-wrap:wrap}
+.eqw{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px 32px;text-align:center}
+.eqw b,.eqr b{display:block;font-size:54px;font-weight:700;line-height:1.25}
+.eqw span,.eqr span{font-size:20px;color:var(--ink2)}
+.eq i{font-style:normal;font-size:46px;color:var(--gold)}
+.eqr{background:var(--royal);border-radius:18px;padding:10px 36px;text-align:center}
+.eqr b{color:var(--gold3)}.eqr span{color:#C9CFE3}
+.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.dc{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 26px}
+.dc h4{margin:0 0 6px;font-size:22px;color:var(--gold);font-weight:600}
+.dc p{margin:0;font-size:27px;line-height:1.5}
+.dc.alt{background:var(--gold3);border-color:var(--gold2)}
+
+.og{flex:1;display:grid;grid-template-columns:var(--ogc,minmax(0,1fr));gap:40px;margin-top:24px;align-items:start}
+.ogph{width:100%;height:600px;object-fit:cover;border-radius:22px;display:block}
+.ogcap{font-size:18px;color:var(--ink2);margin:8px 4px 0}
+.ogBig{font-size:40px;line-height:1.45;font-weight:600;margin:0 0 26px;text-wrap:balance}
+.qt{margin:0;position:relative;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:6px 18px 18px 6px;padding:24px 34px 22px 40px}
+.qt::before{content:"“";position:absolute;left:10px;top:-14px;font-size:96px;color:var(--gold2);line-height:1}
+.qt p{margin:0;font-size:26px;line-height:1.62}
+.qt cite{display:block;margin-top:14px;font-style:normal;font-size:19px;line-height:1.5;color:var(--ink2)}
+
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:30px}
+.cc{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 34px 30px 110px;min-height:220px}
+.cn{position:absolute;left:30px;top:30px;width:56px;height:56px;border-radius:50%;background:var(--royal);color:var(--gold3);display:grid;place-items:center;font-size:30px;font-weight:700}
+.cc h4{margin:4px 0 8px;font-size:24px;color:var(--gold);font-weight:600}
+.cc p{margin:0;font-size:34px;line-height:1.45;font-weight:500;text-wrap:balance}
+.grad{margin-top:auto;padding-top:24px}
+.grad h4{margin:0 0 8px;font-size:22px;font-weight:600;color:var(--ink2)}
+.gbar{position:relative;height:110px;border-radius:18px;background:linear-gradient(90deg,var(--gold3),rgba(240,226,193,.15));overflow:hidden}
+.gbar svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--gold)}
+.gl{display:flex;justify-content:space-between;margin-top:10px;font-size:24px}
+.gl b{color:var(--gold)}
+
+.lad{display:flex;flex-direction:column;gap:9px;margin-top:20px}
+.lr{display:grid;grid-template-columns:560px minmax(0,1fr);gap:28px;align-items:center}
+.ls{margin-left:calc(var(--i) * 26px);width:calc(540px - var(--i) * 26px);min-height:72px;border-radius:14px;display:flex;align-items:center;gap:14px;padding:9px 18px;background:var(--c);color:var(--t)}
+.ls span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.28);font-weight:700;font-size:22px;flex:none}
+.ls b{font-size:24px;line-height:1.3;font-weight:600}
+.lr p{margin:0;font-size:21px;line-height:1.45;color:var(--ink)}
+
+.ng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:18px}
+.nc{display:grid;grid-template-columns:62px minmax(0,1fr);gap:18px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 22px 15px 16px;min-height:128px}
+.nm{width:62px;height:62px;position:relative;display:grid;place-items:center;color:var(--gold)}
+.nm svg{position:absolute;inset:0;width:100%;height:100%}
+.nm b{position:relative;font-size:26px;font-weight:700;color:var(--ink)}
+.nc h4{margin:2px 0 4px;font-size:24px;line-height:1.35;font-weight:600}
+.nc p{margin:0;font-size:18px;line-height:1.5;color:var(--ink2)}
+.nc p i{font-style:normal;color:var(--gold);font-weight:600}
+.nc sup{color:var(--gold);font-size:.8em}
+.fn{font-size:16px;line-height:1.5;color:var(--ink2);margin-top:auto;padding-top:10px}
+
+.secw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px;align-items:center;margin-top:6px}
+.secn{font-size:250px;line-height:1;font-weight:700;color:var(--gold2);text-align:center}
+.h.big{font-size:62px;line-height:1.2}
+.lang{margin-top:20px}
+.lang p{margin:0;font-size:28px;line-height:1.5}
+.lch{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.lch span{font-size:30px;font-weight:600;padding:8px 26px;border-radius:999px;background:var(--paper);border:1.5px solid var(--gold2)}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+.rd{border-radius:20px;padding:20px 26px;color:#fff;min-height:160px;display:flex;flex-direction:column;gap:6px}
+.rd span{font-size:24px;font-weight:600;opacity:.85}
+.rd b{font-size:32px;line-height:1.3}
+.rd i{font-style:normal;font-size:22px;opacity:.9;margin-top:auto}
+.rd.ry{background:var(--royal)}.rd.sf{background:var(--saff)}.rd.sg{background:var(--sage)}
+
+.tiers{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.tr{display:grid;grid-template-columns:290px 330px minmax(0,1fr);gap:24px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 24px}
+.tg b{display:block;font-size:23px;line-height:1.35;font-weight:600;margin-top:10px}
+.gauge{display:flex;gap:5px}
+.gauge i{flex:1;height:12px;border-radius:6px;background:var(--line)}
+.gauge i.f{background:var(--gold)}
+.tp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tp span{font-size:27px;font-weight:700;color:var(--gold);background:var(--gold3);border-radius:12px;padding:3px 14px}
+.tp small{width:100%;font-size:18px;color:var(--ink2)}
+.te{display:flex;flex-wrap:wrap;gap:6px 26px}
+.te p{margin:0;font-size:23px;line-height:1.45}
+.te p b{font-weight:700;margin-right:8px}
+.te p span{color:var(--ink2)}
+.te p.hasi{display:flex;align-items:center;gap:10px}
+.exi{width:84px;height:62px;object-fit:cover;border-radius:10px;flex:none}
+
+.fr{display:flex;flex-direction:column;gap:16px;margin-top:22px}
+.fc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 28px}
+.fc .big{font-size:58px;font-weight:700;color:var(--gold);text-align:center;line-height:1.1}
+.fc .big small{display:block;font-size:20px;color:var(--ink2);font-weight:500;margin-top:6px}
+.fc h4{margin:0 0 6px;font-size:22px;color:var(--ink2);font-weight:500}
+.fc h4 b{color:var(--ink);font-weight:600}
+.fx{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:10px}
+.fx span{font-size:24px;background:var(--bg);border-radius:12px;padding:4px 14px}
+.fx span b{font-weight:700}
+.fx span i{font-style:normal;color:var(--ink2)}
+.fc.nope .big{color:var(--rose)}
+
+.mx{display:grid;grid-template-columns:var(--lc,330px) repeat(var(--n),minmax(0,1fr));grid-template-rows:64px repeat(7,var(--rh,74px));column-gap:14px;margin-top:16px}
+.mxl{grid-column:1;display:flex;align-items:center;gap:10px;font-size:21px;line-height:1.28;padding-left:calc(var(--i) * 9px);border-bottom:1px solid var(--line)}
+.mxl span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--t);font-size:17px;font-weight:700;flex:none}
+.mxr{grid-column:2/-1;border-bottom:1px solid var(--line);pointer-events:none}
+.mxh{grid-row:1;align-self:end;text-align:center;font-size:27px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 10px;margin-bottom:8px;line-height:1.3}
+.mxp{margin:5px 0;border-radius:14px;background:var(--paper);border:1.5px solid var(--gold2);display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--pf,25px);font-weight:600;line-height:1.3;padding:4px 10px;z-index:1}
+.mxp.hi{background:var(--gold3)}
+.mxe{margin:5px 0;border-radius:14px;border:1.5px dashed var(--line);z-index:1}
+.mxnote{font-size:18px;color:var(--ink2);margin-top:12px}
+
+.dia{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
+.dia text{font-family:var(--f)}
+.dia .w{font-size:28px;font-weight:700;fill:var(--ink)}
+.dia .m{font-size:19px;fill:var(--ink2)}
+.dia .nb{fill:var(--paper);stroke:var(--gold2);stroke-width:1.5}
+.dia .self .nb{fill:var(--royal);stroke:var(--royal)}
+.dia .self .w{fill:var(--gold3)}
+.dia .e{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.dia .lw{font-size:30px;font-weight:700;fill:var(--ink)}
+.dia .lm{font-size:22px;fill:var(--ink2)}
+.dia .lk{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round}
+.dia .dot{fill:var(--gold)}
+
+.fhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.fgrid{display:grid;gap:18px 20px;margin-top:22px}
+.ob{height:255px}
+.ob .fa .isg{width:108px;height:108px;color:var(--ink)}
+.ob .fa b{font-size:32px;font-weight:600}
+.ob .fa small,.mk .fa small{font-size:17px;color:var(--ink2)}
+.ob .fb .isg{width:62px;height:62px;color:var(--royal)}
+.ob .fb b{font-size:34px;font-weight:700;color:var(--royal);line-height:1.3}
+.ob .fb span{font-size:23px;color:var(--ink2)}
+.fb.pb{padding:0;overflow:hidden;justify-content:flex-end}
+.fb.pb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fb.pb .lab{position:relative;margin:8px;align-self:stretch;background:rgba(251,247,239,.94);border-radius:12px;padding:4px 10px;display:flex;flex-direction:column;align-items:center}
+.ob .fb.pb .lab b{font-size:30px}
+.ob .fb.pb .lab span{font-size:20px}
+.pk .fb.pb .lab{flex-direction:row;justify-content:center;gap:10px;padding:2px 10px;margin:6px}
+.pk .fb.pb .lab b{font-size:27px}
+.pk .fb.pb .lab small{font-size:15px}
+.phc{font-size:15px;color:var(--ink2);margin-top:8px}
+
+.pt{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.ph{display:grid;grid-template-columns:470px minmax(0,1fr);gap:24px;font-size:20px;color:var(--ink2);padding:0 26px}
+.pr{display:grid;grid-template-columns:470px minmax(0,1fr);gap:24px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 26px}
+.pw{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.pw b{font-size:36px;font-weight:700;color:var(--royal)}
+.pw i{font-style:normal;font-size:17px;color:var(--ink2);background:var(--bg);border-radius:999px;padding:1px 10px;margin-right:10px}
+.pl{font-size:24px;line-height:1.5}
+.pn{margin-top:14px;background:var(--gold3);border-radius:16px;padding:12px 22px;font-size:17px;line-height:1.55;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px}
+.pn b{font-weight:600}
+.pn h5{grid-column:1/-1;margin:0;font-size:18px;color:var(--gold)}
+
+.sg5{display:grid;grid-template-columns:repeat(5,auto) minmax(0,1fr);gap:10px 8px;align-items:center;margin-top:18px}
+.sgr{display:contents}
+.seg{font-size:34px;font-weight:700;padding:6px 16px;border-radius:12px;background:var(--royal);color:var(--gold3);text-align:center;white-space:nowrap}
+.seg.gone{background:none;color:transparent;border:1.5px dashed var(--line)}
+.sgw{font-size:23px;line-height:1.45;padding-left:22px}
+.p3{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 28px}
+.p3 h4{margin:0;font-size:22px;color:var(--gold);font-weight:600}
+.p3 b{font-size:40px;color:var(--royal)}
+.p3 p{margin:0;font-size:26px}
+.tipline{margin-top:14px;font-size:22px;color:var(--ink2)}
+.sgr>*{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0) * 60ms)}.js .sgr:not(.on)>*{opacity:0;transform:translateY(16px)}.sgr.on>.seg.gone{opacity:1}
+.vt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:30px}
+.vk{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 16px 24px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:340px}
+.vk .isg{width:96px;height:96px;color:var(--royal);margin-bottom:8px}
+.vk b{font-size:42px;font-weight:700;color:var(--royal);line-height:1.25}
+.vk span{font-size:20px;color:var(--ink2);margin-top:auto}
+.vk i{font-style:normal;font-size:32px;font-weight:600}
+
+.rl{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.ru{display:grid;grid-template-columns:450px minmax(0,1fr);gap:26px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 24px}
+.fm{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fm b{font-size:42px;font-weight:700;color:var(--gold)}
+.fm i{font-style:normal;font-size:30px;color:var(--ink2)}
+.fm span{font-size:25px;font-weight:600;background:var(--bg);border-radius:12px;padding:4px 14px;line-height:1.35}
+.vx{display:flex;align-items:flex-start;gap:16px}
+.vx>div{display:flex;flex-direction:column;gap:4px}
+.vx p{margin:0;font-size:29px;font-weight:600;line-height:1.4}
+.vx s{color:var(--rose);text-decoration-thickness:3px}
+.vx em{font-style:normal;font-size:20px;color:var(--ink2)}
+.vx em b{color:var(--sage)}
+.vx u{text-decoration:none;color:var(--royal);border-bottom:3px solid var(--gold2)}
+.no-tag{font-size:16px;color:var(--gold);font-weight:600}
+
+.tip{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center;margin-top:18px;background:var(--gold3);border-radius:20px;padding:18px 26px}
+.tip .isg{width:110px;height:110px;color:var(--ink)}
+.tip p{margin:0;font-size:29px;line-height:1.5;font-weight:500}
+.fixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin-top:20px}
+.fixr{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 20px}
+.fixr .bad{font-size:27px;color:var(--rose);text-decoration:line-through;text-decoration-thickness:2px}
+.fixr .good{font-size:27px;font-weight:700;color:var(--sage)}
+.fixr .ar{font-size:26px;color:var(--gold);text-align:center}
+.okc{margin-top:16px;display:flex;align-items:center;gap:16px;background:var(--sage3);border-radius:16px;padding:16px 24px;font-size:27px}
+.okc b{color:var(--sage)}
+
+.vnote{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.vnote p{margin:0;font-size:18px;line-height:1.5;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.vnote b{color:var(--royal)}
+
+.mhead{display:flex;align-items:center;gap:22px}
+.mhead .isg{width:84px;height:84px;color:var(--saff);flex:none}
+.mk{height:128px}
+.mk .fa b{font-size:40px;font-weight:700;color:var(--saff);line-height:1.2}
+.mk .fb{background:var(--saff3);border-color:#E9C7A0}
+.mk .fb b{font-size:25px;font-weight:600;line-height:1.35}
+.mk .fb small{font-size:17px;color:var(--saff);font-weight:600}
+.pk .fa b{color:var(--sage)}
+.pk .fb{background:var(--sage3);border-color:#C8D6BE}
+.pk .fb small{color:var(--sage)}
+.pk .fb .fph{height:96px}
+.mk.tall{height:200px}.mk.tall .fa b{font-size:44px}
+.pdef{margin-top:14px;font-size:27px;line-height:1.5;background:var(--sage3);border-radius:18px;padding:14px 24px}
+.pdef b{color:var(--sage)}
+.pl2{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;margin-top:16px;align-items:start}
+.pl2 h4{margin:10px 0 0;font-size:36px;font-weight:700;text-align:center;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 0}
+.pls{display:flex;flex-direction:column;gap:8px}
+.pst{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:center;margin-left:calc(var(--i) * 28px)}
+.pst b{font-size:31px;font-weight:700;color:var(--sage);background:var(--paper);border:1.5px solid #C8D6BE;border-radius:14px;padding:6px 16px;text-align:center}
+.pst p{margin:0;font-size:19px;line-height:1.5}
+.pk{height:118px}.pk .fa b{font-size:36px}.pk .fb b{font-size:30px}
+.qz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:18px}
+.qc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 18px}
+.qc>span{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:20px}
+.qc p{margin:0;font-size:24px;line-height:1.4;font-weight:600}
+.qo{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.qo span{font-size:23px;padding:3px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);transition:all .4s}
+.qc.on .qo .c{background:var(--sage);border-color:var(--sage);color:#fff;font-weight:600}
+.qc.on .qo .w{color:var(--ink2);text-decoration:line-through;opacity:.6}
+.qc small{display:block;font-size:18px;color:var(--ink2);margin-top:6px;opacity:0;transition:opacity .4s}
+.qc.on small{opacity:1}
+
+.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.sc{border-radius:22px;padding:22px 26px;background:var(--paper);border:1px solid var(--line);border-top:6px solid;display:flex;flex-direction:column;gap:10px}
+.sc.ry{border-top-color:var(--royal)}.sc.sf{border-top-color:var(--saff)}.sc.sg{border-top-color:var(--sage)}
+.sc h4{margin:0;font-size:32px;font-weight:700}
+.sc.ry h4{color:var(--royal)}.sc.sf h4{color:var(--saff)}.sc.sg h4{color:var(--sage)}
+.sc p{margin:0;font-size:22px;line-height:1.5}
+.sc .ex{display:flex;flex-wrap:wrap;gap:6px}
+.sc .ex span{font-size:20px;background:var(--bg);border-radius:999px;padding:2px 12px}
+.bigline{margin-top:auto;text-align:center;font-size:44px;font-weight:700;line-height:1.3;padding-top:20px}
+.bigline span{color:var(--gold)}
+
+.ogBig{font-size:42px}
+.qt p{font-size:27px;line-height:1.6}
+.qt{padding:30px 40px 26px 46px}
+.qt cite{font-size:19px}
+.cc{min-height:300px;padding-top:34px}
+.cc p{font-size:40px}
+.gbar{height:150px}
+.ng.lg .nc{min-height:178px;padding:22px 26px 22px 20px;grid-template-columns:70px minmax(0,1fr)}
+.ng.lg .nm{width:70px;height:70px}
+.ng.lg h4{font-size:30px}
+.ng.lg p{font-size:21px}
+.ng.lg{gap:22px 24px}
+.rd{min-height:240px;padding:26px 30px}
+.rd b{font-size:38px}
+.rd i{font-size:25px}
+.rd em{font-style:normal;font-size:24px;background:rgba(255,255,255,.16);border-radius:12px;padding:6px 12px;margin-top:10px}
+.lang p{font-size:30px}
+.vk{min-height:480px;padding-top:40px}
+.vk .isg{width:132px;height:132px}
+.vk b{font-size:54px}
+.vk i{font-size:38px}
+.vk span{font-size:22px}
+.rl{gap:16px;margin-top:26px}
+.ru{padding:22px 28px}
+.fm b{font-size:50px}
+.fm span{font-size:27px}
+.vx p{font-size:34px}
+.vx em{font-size:22px}
+.tip{padding:24px 30px;margin-top:26px}
+.tip p{font-size:33px}
+.fixes{gap:18px 24px;margin-top:26px}
+.fixr{padding:24px 26px}
+.fixr .bad,.fixr .good{font-size:32px}
+.okc{font-size:31px;padding:22px 28px;margin-top:22px}
+.mk{height:158px}
+.mk .fa b{font-size:46px}
+.mk .fb b{font-size:29px}
+.mk.tall{height:250px}
+.mk.tall .fa b{font-size:54px}
+.pk{height:128px}
+.pk .fa b{font-size:40px}
+.pk .fb b{font-size:33px}
+.pst b{font-size:34px}
+.pst p{font-size:21px}
+.pl2 h4{font-size:40px}
+.pl2{margin-top:22px}
+.qz{gap:14px 22px}
+.qc{padding:13px 20px}
+.qc p{font-size:26px}
+.qo span{font-size:25px}
+.qc small{font-size:19px}
+.sm{gap:26px;margin-top:28px}
+.sc{min-height:430px;padding:28px 30px}
+.sc h4{font-size:38px}
+.sc p{font-size:27px}
+.sc .ex span{font-size:25px;padding:3px 14px}
+
+</style>
+</head>
+<body>
+<div id="stage" aria-live="polite">
+<div id="prog"></div><div class="pg"></div><span class="orn o-tl"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1.5 26.5 14 14 26.5 1.5 14Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M14 5.5c2.4 2.7 2.4 5.6 0 8.3-2.4-2.7-2.4-5.6 0-8.3Zm0 17c-2.4-2.7-2.4-5.6 0-8.3 2.4 2.7 2.4 5.6 0 8.3ZM5.5 14c2.7-2.4 5.6-2.4 8.3 0-2.7 2.4-5.6 2.4-8.3 0Zm17 0c-2.7 2.4-5.6 2.4-8.3 0 2.7-2.4 5.6-2.4 8.3 0Z" fill="currentColor" opacity=".8"/><circle cx="14" cy="14" r="1.7" fill="#F4EDE0"/></svg></span><span class="orn o-tr"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1.5 26.5 14 14 26.5 1.5 14Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M14 5.5c2.4 2.7 2.4 5.6 0 8.3-2.4-2.7-2.4-5.6 0-8.3Zm0 17c-2.4-2.7-2.4-5.6 0-8.3 2.4 2.7 2.4 5.6 0 8.3ZM5.5 14c2.7-2.4 5.6-2.4 8.3 0-2.7 2.4-5.6 2.4-8.3 0Zm17 0c-2.7 2.4-5.6 2.4-8.3 0 2.7-2.4 5.6-2.4 8.3 0Z" fill="currentColor" opacity=".8"/><circle cx="14" cy="14" r="1.7" fill="#F4EDE0"/></svg></span><span class="orn o-bl"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1.5 26.5 14 14 26.5 1.5 14Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M14 5.5c2.4 2.7 2.4 5.6 0 8.3-2.4-2.7-2.4-5.6 0-8.3Zm0 17c-2.4-2.7-2.4-5.6 0-8.3 2.4 2.7 2.4 5.6 0 8.3ZM5.5 14c2.7-2.4 5.6-2.4 8.3 0-2.7 2.4-5.6 2.4-8.3 0Zm17 0c-2.7 2.4-5.6 2.4-8.3 0 2.7-2.4 5.6-2.4 8.3 0Z" fill="currentColor" opacity=".8"/><circle cx="14" cy="14" r="1.7" fill="#F4EDE0"/></svg></span><span class="orn o-br"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1.5 26.5 14 14 26.5 1.5 14Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M14 5.5c2.4 2.7 2.4 5.6 0 8.3-2.4-2.7-2.4-5.6 0-8.3Zm0 17c-2.4-2.7-2.4-5.6 0-8.3 2.4 2.7 2.4 5.6 0 8.3ZM5.5 14c2.7-2.4 5.6-2.4 8.3 0-2.7 2.4-5.6 2.4-8.3 0Zm17 0c-2.7 2.4-5.6 2.4-8.3 0 2.7-2.4 5.6-2.4 8.3 0Z" fill="currentColor" opacity=".8"/><circle cx="14" cy="14" r="1.7" fill="#F4EDE0"/></svg></span><div id="sweep"></div>
+<section class="slide s-title" data-title="ราชาศัพท์และคำสุภาพ" data-sec="นำเข้าสู่บทเรียน">
+
+<div class="ttl">
+  <div class="ttlL">
+    <h1 class="rise">ราชาศัพท์<br><em>และ</em>คำสุภาพ</h1>
+    <p class="ttlS rise" style="--d:1">ถ้อยคำที่แตกต่างกันตามฐานะของบุคคล</p>
+    <p class="ttlM rise" style="--d:2">สาระการเรียนรู้ภาษาไทย</p>
+  </div>
+  <div class="ttlR">
+    <div class="stair">
+      <div class="st" style="--i:0;--h:220px"><b>กิน</b><span>คำสามัญ</span></div>
+      <div class="st sg" style="--i:1;--h:320px"><b>รับประทาน</b><span>คำสุภาพ</span></div>
+      <div class="st sf" style="--i:2;--h:420px"><b>ฉัน</b><span>พระสงฆ์</span></div>
+      <div class="st ry" style="--i:3;--h:520px"><b>เสวย</b><span>พระมหากษัตริย์</span></div>
+    </div>
+    <p class="stcap rise" style="--d:3">ความหมายเดียวกัน แต่ใช้คำต่างกันตามฐานะของบุคคล</p>
+  </div>
+</div>
+</section>
+<section class="slide s-q" data-title="คำถามกระตุ้นความสนใจ">
+
+<div class="qw">
+  <img class="qph rise" src="img-q.jpg" alt="">
+  <div>
+    <span class="tagp rise">คำถามกระตุ้นความสนใจ</span>
+    <h2 class="qh rise" style="--d:1">เพราะเหตุใด ภาษาไทยจึงมีคำราชาศัพท์และคำสุภาพสำหรับใช้ในการสื่อสาร</h2>
+    <div class="qthink" data-b="1">
+      <h4>ชวนคิด</h4>
+      <div class="qrow"><span class="chip">พูดกับเพื่อน</span><span class="chip">พูดกับครู</span><span class="chip">พูดกับพระสงฆ์</span></div>
+      <p>เราใช้ถ้อยคำเหมือนกันทุกครั้งหรือไม่ เพราะอะไร</p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="slide s-reg" data-title="ถ้อยคำต่างกันตามฐานะของบุคคล">
+<h2 class="h rise" style="--d:0">ภาษาไทยใช้ถ้อยคำต่างกันตามฐานะของบุคคล</h2>
+<p class="lead rise" style="--d:1">เพื่อแสดงความเคารพ หรือให้เกียรติซึ่งกันและกัน</p>
+<div class="reg">
+  <div class="rc sg" data-b="1" style="--h:400px">
+    <div class="rh"><b>คำสุภาพ</b><span>ใช้กับบุคคลทั่วไป</span></div>
+    <div class="rp"><b>ศีรษะ</b><span>ใช้แทนคำว่า หัว</span></div>
+    <div class="rp"><b>รับประทาน</b><span>ใช้แทนคำว่า กิน</span></div>
+  </div>
+  <div class="rc sf" data-b="2" style="--h:470px">
+    <div class="rh"><b>คำสำหรับพระสงฆ์</b><span>ใช้เฉพาะพระสงฆ์ เพื่อแสดงความเคารพ</span></div>
+    <div class="rp"><b>ฉัน</b><span>หมายถึง รับประทานอาหาร</span></div>
+    <div class="rp"><b>จำวัด</b><span>หมายถึง นอน</span></div>
+  </div>
+  <div class="rc ry" data-b="3" style="--h:540px">
+    <div class="rh"><b>คำราชาศัพท์</b><span>แสดงความสุภาพอย่างสูงสุดต่อพระมหากษัตริย์และพระบรมวงศานุวงศ์</span></div>
+    <div class="rp"><b>ตรัส</b><span>หมายถึง พูด</span></div>
+    <div class="rp"><b>กริ้ว</b><span>หมายถึง โกรธ</span></div>
+  </div>
+</div>
+</section>
+<section class="slide s-def" data-title="๑ ความหมายของคำราชาศัพท์" data-sec="ความรู้เบื้องต้น">
+<h2 class="h rise" style="--d:0"><span class="no">๑</span>ความหมายของคำราชาศัพท์</h2>
+<div class="eq rise" style="--d:1">
+  <div class="eqw"><b>ราชา</b><span>พระราชา</span></div><i>+</i>
+  <div class="eqw"><b>ศัพท์</b><span>ถ้อยคำ</span></div><i>=</i>
+  <div class="eqr"><b>ศัพท์สำหรับพระราชา</b><span>แปลตามรูปศัพท์</span></div>
+</div>
+<div class="dg">
+  <div class="dc" data-b="1"><h4>ใช้ทำอะไร</h4><p>เป็นถ้อยคำที่ใช้ <b class="kr">พูดถึง</b> หรือ <b class="kr">พูดกับ</b> พระมหากษัตริย์และพระบรมวงศานุวงศ์</p></div>
+  <div class="dc" data-b="2"><h4>มีลักษณะอย่างไร</h4><p>ดัดแปลงและตกแต่ง <b>ถ้อยคำ</b> · <b>สำนวนภาษา</b> · <b>วิธีการใช้</b> ให้สุภาพเหมาะสม</p></div>
+  <div class="dc" data-b="3"><h4>เพื่ออะไร</h4><p>แสดงความรู้สึก<b>ยกย่อง เทิดทูน</b> และ<b>ความจงรักภักดี</b>ที่มีต่อสถาบันพระมหากษัตริย์</p></div>
+  <div class="dc alt" data-b="4"><h4>ในบทเรียนนี้</h4><p>หมายรวมถึง<b class="ks">ภาษาที่ใช้กับพระสงฆ์</b> และ<b class="kg">ภาษาสุภาพสำหรับบุคคลทั่วไป</b>ด้วย</p></div>
+</div>
+<p class="src">อ้างอิง: สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน (๒๕๕๕, น. ๕๕)</p>
+</section>
+<section class="slide s-orig" data-title="๒ ที่มาของคำราชาศัพท์">
+<h2 class="h rise" style="--d:0"><span class="no">๒</span>ที่มาของคำราชาศัพท์</h2>
+<div class="og" style="--ogc:560px minmax(0,1fr)">
+  <figure class="rise" style="--d:1;margin:0"><img class="ogph" src="img-ayutthaya.jpg" alt="โบราณสถานในอุทยานประวัติศาสตร์พระนครศรีอยุธยา"><figcaption class="ogcap">อุทยานประวัติศาสตร์พระนครศรีอยุธยา</figcaption></figure>
+  <div>
+    <p class="ogBig rise" style="--d:1">ราชาศัพท์เกิดขึ้นเพื่อ<span class="k">เฉลิมพระเกียรติ</span>พระมหากษัตริย์ ในฐานะที่ทรงเป็นประมุขของชาติให้สูงกว่าคนในชาติ</p>
+    <blockquote class="qt" data-b="1"><p>ราชาศัพท์ดูเป็นคำที่ผู้เป็นบริวารชนใช้สำหรับผู้เป็นเจ้าเป็นใหญ่ หรือถ้าว่าอีกอย่างหนึ่ง ดูเป็นเอาภาษาของคนจำพวกอื่น ที่ใช้สำหรับผู้ที่มาเป็นเจ้านายผู้ปกครองของตน มีเค้าจะสังเกตในคำจารึกและหนังสือเก่า เห็นได้ว่า ราชาศัพท์ใช้ในกรุงศรีอยุธยาดกกว่าที่อื่น ยิ่งเหนือขึ้นไปยิ่งใช้น้อยลงเป็นลำดับ...ระเบียบราชาศัพท์จึงเริ่มเกิดขึ้นตั้งแต่รัชกาลสมเด็จพระบรมไตรโลกนาถ”</p>
+    <cite>ลายพระหัตถ์สมเด็จพระเจ้าบรมวงศ์เธอ กรมพระยาดำรงราชานุภาพ ทูลสมเด็จพระเจ้าบรมวงศ์เธอ เจ้าฟ้ากรมพระยานริศรานุวัดติวงศ์ ในพระนิพนธ์สาส์นสมเด็จ เล่มที่ ๒๓ (๒๕๑๖, น. ๑๐๖)</cite></blockquote>
+  </div>
+</div>
+</section>
+<section class="slide s-conc" data-title="สรุปที่มาของราชาศัพท์">
+<h2 class="h rise" style="--d:0">จากข้อความข้างต้น จะเห็นได้ว่า</h2>
+<div class="cg">
+  <div class="cc" data-b="1"><span class="cn">๑</span><h4>ใช้กับใคร</h4><p>เจ้านายผู้ปกครองของตน หรือ<span class="kr">พระมหากษัตริย์และพระบรมวงศานุวงศ์</span></p></div>
+  <div class="cc" data-b="2"><span class="cn">๒</span><h4>เริ่มมีระเบียบแบบแผนเมื่อใด</h4><p>ตั้งแต่สมัย<span class="k">สมเด็จพระบรมไตรโลกนาถ</span> ในสมัยอยุธยาตอนต้น</p></div>
+</div>
+<div class="grad" data-b="3">
+  <h4>สังเกตได้จากคำจารึกและหนังสือเก่า</h4>
+  <div class="gbar"><svg viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><circle cx="24" cy="30" r="7.5"/><circle cx="24" cy="52" r="7.5"/><circle cx="24" cy="74" r="7.5"/><circle cx="24" cy="38" r="7.4"/><circle cx="24" cy="60" r="7.4"/><circle cx="24" cy="82" r="7.4"/><circle cx="26" cy="30" r="7.4"/><circle cx="26" cy="52" r="7.4"/><circle cx="26" cy="74" r="7.4"/><circle cx="28" cy="38" r="7.3"/><circle cx="28" cy="60" r="7.3"/><circle cx="28" cy="82" r="7.3"/><circle cx="30" cy="30" r="7.2"/><circle cx="30" cy="52" r="7.2"/><circle cx="30" cy="74" r="7.2"/><circle cx="34" cy="38" r="7.2"/><circle cx="34" cy="60" r="7.2"/><circle cx="34" cy="82" r="7.2"/><circle cx="37" cy="30" r="7.1"/><circle cx="37" cy="52" r="7.1"/><circle cx="37" cy="74" r="7.1"/><circle cx="42" cy="38" r="7.0"/><circle cx="42" cy="60" r="7.0"/><circle cx="42" cy="82" r="7.0"/><circle cx="47" cy="30" r="7.0"/><circle cx="47" cy="52" r="7.0"/><circle cx="47" cy="74" r="7.0"/><circle cx="53" cy="38" r="6.9"/><circle cx="53" cy="60" r="6.9"/><circle cx="53" cy="82" r="6.9"/><circle cx="59" cy="30" r="6.8"/><circle cx="59" cy="52" r="6.8"/><circle cx="59" cy="74" r="6.8"/><circle cx="67" cy="38" r="6.8"/><circle cx="67" cy="60" r="6.8"/><circle cx="67" cy="82" r="6.8"/><circle cx="74" cy="30" r="6.7"/><circle cx="74" cy="52" r="6.7"/><circle cx="74" cy="74" r="6.7"/><circle cx="82" cy="38" r="6.7"/><circle cx="82" cy="60" r="6.7"/><circle cx="82" cy="82" r="6.7"/><circle cx="91" cy="30" r="6.6"/><circle cx="91" cy="52" r="6.6"/><circle cx="91" cy="74" r="6.6"/><circle cx="101" cy="38" r="6.5"/><circle cx="101" cy="60" r="6.5"/><circle cx="101" cy="82" r="6.5"/><circle cx="111" cy="30" r="6.5"/><circle cx="111" cy="52" r="6.5"/><circle cx="111" cy="74" r="6.5"/><circle cx="121" cy="38" r="6.4"/><circle cx="121" cy="60" r="6.4"/><circle cx="121" cy="82" r="6.4"/><circle cx="132" cy="30" r="6.3"/><circle cx="132" cy="52" r="6.3"/><circle cx="132" cy="74" r="6.3"/><circle cx="144" cy="38" r="6.3"/><circle cx="144" cy="60" r="6.3"/><circle cx="144" cy="82" r="6.3"/><circle cx="156" cy="30" r="6.2"/><circle cx="156" cy="52" r="6.2"/><circle cx="156" cy="74" r="6.2"/><circle cx="169" cy="38" r="6.1"/><circle cx="169" cy="60" r="6.1"/><circle cx="169" cy="82" r="6.1"/><circle cx="183" cy="30" r="6.1"/><circle cx="183" cy="52" r="6.1"/><circle cx="183" cy="74" r="6.1"/><circle cx="197" cy="38" r="6.0"/><circle cx="197" cy="60" r="6.0"/><circle cx="197" cy="82" r="6.0"/><circle cx="211" cy="30" r="5.9"/><circle cx="211" cy="52" r="5.9"/><circle cx="211" cy="74" r="5.9"/><circle cx="226" cy="82" r="5.9"/><circle cx="242" cy="52" r="5.8"/><circle cx="258" cy="38" r="5.7"/><circle cx="275" cy="74" r="5.7"/><circle cx="292" cy="60" r="5.6"/><circle cx="310" cy="30" r="5.5"/><circle cx="328" cy="82" r="5.5"/><circle cx="347" cy="52" r="5.4"/><circle cx="367" cy="38" r="5.3"/><circle cx="387" cy="74" r="5.3"/><circle cx="407" cy="60" r="5.2"/><circle cx="428" cy="30" r="5.2"/><circle cx="450" cy="82" r="5.1"/><circle cx="472" cy="52" r="5.0"/><circle cx="495" cy="38" r="5.0"/><circle cx="518" cy="74" r="4.9"/><circle cx="542" cy="60" r="4.8"/><circle cx="566" cy="30" r="4.8"/><circle cx="591" cy="82" r="4.7"/><circle cx="616" cy="52" r="4.6"/><circle cx="642" cy="38" r="4.6"/><circle cx="668" cy="74" r="4.5"/><circle cx="695" cy="60" r="4.4"/><circle cx="723" cy="30" r="4.4"/><circle cx="750" cy="82" r="4.3"/><circle cx="779" cy="52" r="4.2"/><circle cx="808" cy="38" r="4.2"/><circle cx="837" cy="74" r="4.1"/><circle cx="867" cy="60" r="4.0"/><circle cx="898" cy="30" r="4.0"/><circle cx="929" cy="82" r="3.9"/><circle cx="960" cy="52" r="3.8"/><circle cx="992" cy="38" r="3.8"/><circle cx="1025" cy="74" r="3.7"/><circle cx="1058" cy="60" r="3.7"/><circle cx="1091" cy="30" r="3.6"/><circle cx="1125" cy="82" r="3.5"/><circle cx="1160" cy="52" r="3.5"/><circle cx="1195" cy="38" r="3.4"/><circle cx="1231" cy="74" r="3.3"/><circle cx="1267" cy="60" r="3.3"/><circle cx="1303" cy="30" r="3.2"/><circle cx="1340" cy="82" r="3.1"/><circle cx="1378" cy="52" r="3.1"/><circle cx="1416" cy="38" r="3.0"/></svg></div>
+  <div class="gl"><span><b>กรุงศรีอยุธยา</b> ใช้ราชาศัพท์มาก (ดก)</span><span>ยิ่งเหนือขึ้นไป <b>ยิ่งใช้น้อยลง</b>เป็นลำดับ</span></div>
+</div>
+</section>
+<section class="slide s-rank" data-title="๓ ลำดับชั้นในการใช้ราชาศัพท์">
+<h2 class="h rise" style="--d:0"><span class="no">๓</span>ลำดับชั้นในการใช้ราชาศัพท์</h2>
+<p class="lead rise" style="--d:1">พระราชวงศ์ไทยมีพระอิสริยยศและอิสริยศักดิ์ที่สูง-ต่ำลดหลั่นกัน การใช้ราชาศัพท์จึงมีระดับคำที่สูง-ต่ำแตกต่างกันไปด้วย</p>
+<div class="lad"><div class="lr" data-b="1" data-fx="left" style="--i:0;--c:#8C6522;--t:#FBF4E4"><div class="ls"><span>๑</span><b>พระมหากษัตริย์</b></div><p>หมายรวมถึงพระมหากษัตริย์พระองค์ปัจจุบันและในอดีตทุกพระองค์</p></div><div class="lr" data-b="2" data-fx="left" style="--i:1;--c:#9F7731;--t:#FBF4E4"><div class="ls"><span>๒</span><b>สมเด็จพระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง</b></div><p>พระราชมารดาของพระมหากษัตริย์พระองค์ปัจจุบัน และเป็นพระบรมราชินีนาถในรัชกาลก่อน</p></div><div class="lr" data-b="3" data-fx="left" style="--i:2;--c:#B28B46;--t:#FFF8EA"><div class="ls"><span>๓</span><b>สมเด็จพระบรมราชินี</b></div><p>พระอัครมเหสีของพระมหากษัตริย์พระองค์ปัจจุบัน</p></div><div class="lr" data-b="4" data-fx="left" style="--i:3;--c:#C7A465;--t:#2C2521"><div class="ls"><span>๔</span><b>สมเด็จเจ้าฟ้า</b></div><p>พระราชโอรสหรือพระราชธิดาของพระมหากษัตริย์ที่ประสูติแต่พระมเหสี</p></div><div class="lr" data-b="5" data-fx="left" style="--i:4;--c:#DCC08A;--t:#2C2521"><div class="ls"><span>๕</span><b>พระองค์เจ้า</b></div><p>พระราชโอรสหรือพระราชธิดาของพระมหากษัตริย์ที่ประสูติแต่สามัญชน · พระโอรสหรือพระธิดาในพระองค์ที่ประสูติแต่พระมารดาที่เป็นพระองค์เจ้า · พระโอรสหรือพระธิดาในสมเด็จเจ้าฟ้าที่มีพระมารดาเป็นเจ้า · หม่อมเจ้าหรือบุคคลที่ได้รับการสถาปนาเป็นพิเศษ</p></div><div class="lr" data-b="6" data-fx="left" style="--i:5;--c:#EEDDB4;--t:#2C2521"><div class="ls"><span>๖</span><b>หม่อมเจ้า</b></div><p>พระโอรสหรือพระธิดาในสมเด็จเจ้าฟ้าที่ประสูติแต่พระมารดาที่เป็นหม่อมเจ้าหรือสามัญชน · พระโอรสหรือพระธิดาในพระองค์เจ้าประสูติแต่พระมารดาที่เป็นหม่อมเจ้าหรือสามัญชน</p></div></div>
+</section>
+<section class="slide s-names" data-title="ลำดับชั้นตามประกาศ (๑-๘)">
+<h2 class="h rise" style="--d:0">ลำดับชั้นในการใช้ราชาศัพท์ตามประกาศ</h2>
+<p class="lead rise" style="--d:1;font-size:22px">ประกาศ เรื่อง พระปรมาภิไธย พระนามาภิไธย คำอ่าน และสรรพนาม คำขึ้นต้น คำลงท้ายในการกราบบังคมทูล กราบทูล (๒๕๖๒, น. ๑-๑๒)</p>
+<div class="ng"><div class="nc" data-b="1" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๑</b></div><div><h4>พระบาทสมเด็จพระวชิรเกล้าเจ้าอยู่หัว</h4><p><i>พระนามเต็ม</i> พระบาทสมเด็จพระปรเมนทรรามาธิบดีศรีสินทรมหาวชิราลงกรณ มหิศรภูมิพลราชวรางกูร กิติสิริสมบูรณอดุลยเดช สยามินทราธิเบศรราชวโรดม บรมนาถบพิตร พระวชิรเกล้าเจ้าอยู่หัว</p></div></div><div class="nc" data-b="2" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๒</b></div><div><h4>สมเด็จพระบรมราชชนนีพันปีหลวง</h4><p><i>พระนามเต็ม</i> สมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง</p></div></div><div class="nc" data-b="3" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๓</b></div><div><h4>สมเด็จพระนางเจ้า ฯ พระบรมราชินี</h4><p><i>พระนามเต็ม</i> สมเด็จพระนางเจ้าสุทิดา พัชรสุธาพิมลลักษณ พระบรมราชินี</p></div></div><div class="nc" data-b="4" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๔</b></div><div><h4>สมเด็จพระกนิษฐาธิราชเจ้า กรมสมเด็จพระเทพรัตนราชสุดา ฯ สยามบรมราชกุมารี</h4><p><i>พระนามเต็ม</i> สมเด็จพระกนิษฐาธิราชเจ้า กรมสมเด็จพระเทพรัตนราชสุดา เจ้าฟ้ามหาจักรีสิรินธร มหาวชิราลงกรณวรราชภักดี สิริกิจการิณีพีรยพัฒน รัฐสีมาคุณากรปิยชาติ สยามบรมราชกุมารี</p></div></div><div class="nc" data-b="5" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๕</b></div><div><h4>สมเด็จเจ้าฟ้า ฯ กรมพระศรีสวางควัฒน วรขัตติยราชนารี</h4><p><i>พระนามเต็ม</i> สมเด็จพระเจ้าน้องนางเธอ เจ้าฟ้าจุฬาภรณวลัยลักษณ์ อัครราชกุมารี กรมพระศรีสวางควัฒน วรขัตติยราชนารี</p></div></div><div class="nc" data-b="6" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๖</b></div><div><h4>ทูลกระหม่อมหญิงอุบลรัตนราชกัญญา สิริวัฒนาพรรณวดี</h4></div></div><div class="nc" data-b="7" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๗</b></div><div><h4>พระเจ้าวรวงศ์เธอ ฯ กรมหมื่นสุทธนารีนาถ</h4><p><i>พระนามเต็ม</i> พระเจ้าวรวงศ์เธอ พระองค์เจ้าโสมสวลี กรมหมื่นสุทธนารีนาถ</p></div></div><div class="nc" data-b="8" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๘</b></div><div><h4>สมเด็จพระเจ้าลูกเธอ เจ้าฟ้ากรมหลวงราชสาริณีสิริพัชร มหาวัชรราชธิดา</h4><p><i>พระนามเต็ม</i> สมเด็จพระเจ้าลูกเธอ เจ้าฟ้าพัชรกิติยาภา นเรนทิราเทพยวดี กรมหลวงราชสาริณีสิริพัชร มหาวัชรราชธิดา<sup>*</sup></p></div></div></div>
+<p class="fn">* อ้างอิงพระนามตามประกาศ เรื่อง สถาปนาสมเด็จพระเจ้าลูกเธอ เจ้าฟ้ากรมหลวงราชสาริณีสิริพัชร มหาวัชรราชธิดา (๒๕๖๒, น. ๑-๒)</p>
+</section>
+<section class="slide s-names" data-title="ลำดับชั้นตามประกาศ (๙-๑๓)">
+<h2 class="h rise" style="--d:0">ลำดับชั้นในการใช้ราชาศัพท์ตามประกาศ (ต่อ)</h2>
+<div class="ng lg" style="margin-top:26px"><div class="nc" data-b="1" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๙</b></div><div><h4>สมเด็จพระเจ้าลูกเธอ เจ้าฟ้าสิริวัณณวรี ฯ</h4><p><i>พระนามเต็ม</i> สมเด็จพระเจ้าลูกเธอ เจ้าฟ้าสิริวัณณวรี นารีรัตนราชกัญญา</p></div></div><div class="nc" data-b="2" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๑๐</b></div><div><h4>สมเด็จพระเจ้าลูกยาเธอ เจ้าฟ้าทีปังกรรัศมีโชติ ฯ</h4><p><i>พระนามเต็ม</i> สมเด็จพระเจ้าลูกยาเธอ เจ้าฟ้าทีปังกรรัศมีโชติ มหาวชิโรตตมางกูร สิริวิบูลยราชกุมาร</p></div></div><div class="nc" data-b="3" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๑๑</b></div><div><h4>พระองค์เจ้าสิริภาจุฑาภรณ์</h4><p><i>พระนามเต็ม</i> พระเจ้าวรวงศ์เธอ พระองค์เจ้าสิริภาจุฑาภรณ์</p></div></div><div class="nc" data-b="4" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๑๒</b></div><div><h4>พระองค์เจ้าอทิตยาทรกิติคุณ</h4><p><i>พระนามเต็ม</i> พระเจ้าวรวงศ์เธอ พระองค์เจ้าอทิตยาทรกิติคุณ</p></div></div><div class="nc" data-b="5" data-fx="pop"><div class="nm"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 2 60 31 31 60 2 31Z" fill="var(--gold3)" stroke="currentColor" stroke-width="1.3"/><path d="M31 8 54 31 31 54 8 31Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg><b>๑๓</b></div><div><h4>พระวรวงศ์เธอ พระองค์เจ้าเฉลิมศึกยุคล<sup>*</sup></h4></div></div></div>
+<p class="fn">* อ้างอิงพระนามตามประกาศ เรื่อง สถาปนาพระวรวงศ์เธอ พระองค์เจ้าเฉลิมศึกยุคล (๒๕๖๗, น. ๑-๒)</p>
+</section>
+<section class="slide s-sec" data-title="๔ การใช้ราชาศัพท์สำหรับบุคคลต่าง ๆ" data-sec="๔.๑ พระมหากษัตริย์และพระบรมวงศานุวงศ์" data-tr="wipe">
+
+<div class="secw">
+  <div class="secn rise">๔</div>
+  <div>
+    <h2 class="h big rise" style="--d:1">การใช้ราชาศัพท์สำหรับบุคคลต่าง ๆ</h2>
+    <div class="lang" data-b="1">
+      <p>ราชาศัพท์ส่วนมากเป็นศัพท์ที่มาจาก</p>
+      <div class="lch"><span>ภาษาบาลี</span><span>ภาษาสันสกฤต</span><span>ภาษาเขมร</span><span>คำไทย</span></div>
+      <p>และส่วนใหญ่มักเป็น<b class="k">คำประสม</b></p>
+    </div>
+  </div>
+</div>
+<div class="road" data-b="2">
+  <div class="rd ry"><span>๔.๑</span><b>พระมหากษัตริย์และพระบรมวงศานุวงศ์</b><i>คำนาม · คำสรรพนาม · คำกริยา</i><em>เช่น พระเนตร · ข้าพระพุทธเจ้า · เสวย</em></div>
+  <div class="rd sf"><span>๔.๒</span><b>พระสงฆ์</b><i>คำนาม · คำกริยา</i><em>เช่น ภัตตาหาร · ฉัน · จำวัด</em></div>
+  <div class="rd sg"><span>๔.๓</span><b>คำสุภาพ</b><i>สำหรับบุคคลทั่วไป</i><em>เช่น รับประทาน · สุนัข · กราบเรียน</em></div>
+</div>
+<p class="src">อ้างอิง: สำนักงานส่งเสริมเอกลักษณ์ของชาติ (๒๕๕๕, น. ๑๒-๓๒)</p>
+</section>
+<section class="slide s-tier" data-title="๔.๑.๑ คำนามสำหรับพระมหากษัตริย์">
+<h2 class="h rise" style="--d:0"><span class="no">๔.๑.๑</span>คำนามที่ใช้สำหรับพระมหากษัตริย์</h2>
+<p class="lead rise" style="--d:1">ใช้คำประกอบตามลำดับความสำคัญของสิ่งนั้น</p>
+<div class="tiers"><div class="tr" data-b="1"><div class="tg"><div class="gauge"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div><b>สิ่งสำคัญอันควรยกย่อง</b></div><div class="tp"><span>พระบรมราช</span><span>พระบรม</span><span>พระอัครราช</span><span>พระอัคร</span><span>พระมหา</span><small>นำหน้า</small></div><div class="te"><p class=""><b>พระบรมราชชนนี</b><span>พระราชมารดาของพระมหากษัตริย์</span></p><p class=""><b>พระบรมราโชวาท</b><span>โอวาทของพระมหากษัตริย์</span></p><p class=""><b>พระมหากรุณาธิคุณ</b><span>พระคุณอันยิ่งที่มีความกรุณาใหญ่หลวง</span></p></div></div><div class="tr" data-b="2"><div class="tg"><div class="gauge"><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i></div><b>สิ่งสำคัญรองลงมา</b></div><div class="tp"><span>พระราช</span><small>นำหน้า</small></div><div class="te"><p class="hasi"><img class="exi" src="img-ex-palace.jpg" alt=""><b>พระราชวัง</b><span>ที่อยู่ของเจ้านาย</span></p><p class=""><b>พระราชประสงค์</b><span>ความประสงค์</span></p><p class=""><b>พระราชทาน</b><span>ให้</span></p></div></div><div class="tr" data-b="3"><div class="tg"><div class="gauge"><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i></div><b>สิ่งสามัญทั่วไป</b></div><div class="tp"><span>พระ</span><small>นำหน้า</small></div><div class="te"><p class=""><b>พระกร</b><span>มือ</span></p><p class=""><b>พระเก้าอี้</b><span>เก้าอี้</span></p><p class=""><b>พระเขนย</b><span>หมอน</span></p></div></div><div class="tr" data-b="4"><div class="tg"><div class="gauge"><i class="f"></i><i class=""></i><i class=""></i><i class=""></i></div><b>สิ่งไม่สำคัญ (เป็นคำไทย)</b></div><div class="tp"><span>…หลวง</span><span>…ต้น</span><small>ประกอบข้างหลัง</small></div><div class="te"><p class="hasi"><img class="exi" src="img-ex-ship.jpg" alt=""><b>เรือหลวง</b><span></span></p><p class=""><b>ของหลวง</b><span></span></p><p class=""><b>ม้าต้น</b><span></span></p><p class="hasi"><img class="exi" src="img-ex-elephant.jpg" alt=""><b>ช้างต้น</b><span></span></p></div></div></div>
+</section>
+<section class="slide s-famn" data-title="๔.๑.๑.๒ คำนามสำหรับพระบรมวงศานุวงศ์">
+<h2 class="h rise" style="--d:0"><span class="no">๔.๑.๑.๒</span>คำนามที่ใช้สำหรับพระบรมวงศานุวงศ์</h2>
+<p class="lead rise" style="--d:1">พระบรมวงศานุวงศ์มีหลายลำดับชั้น จึงใช้คำประกอบแตกต่างกัน</p>
+<div class="fr">
+  <div class="fc" data-b="1"><div class="big">พระราช<small>นำหน้านามบางคำ</small></div><div>
+    <h4>ใช้สำหรับ <b>สมเด็จพระบรมราชชนนีพันปีหลวง · สมเด็จพระบรมราชินี · สมเด็จพระกนิษฐาธิราชเจ้า กรมสมเด็จพระเทพรัตนราชสุดา ฯ สยามบรมราชกุมารี</b></h4>
+    <div class="fx"><span><b>พระราชเสาวนีย์</b> <i>(คำสั่ง)</i></span><span><b>พระราชบัญชา</b> <i>(คำสั่ง)</i></span><span><b>พระราชดำริ</b> <i>(ความคิด)</i></span><span><b>พระราชดำรัส</b> <i>(คำพูด)</i></span><span><b>พระราชกุศล</b> <i>(ทำบุญ)</i></span></div></div></div>
+  <div class="fc" data-b="2"><div class="big">พระ<small>นำหน้านาม</small></div><div>
+    <h4>ใช้สำหรับ <b>สมเด็จพระบรมราชชนนีพันปีหลวง ลงมาถึงพระองค์เจ้า</b></h4>
+    <div class="fx"><span><b>พระเศียร</b> <i>(หัว)</i></span><span><b>พระบาท</b> <i>(เท้า)</i></span><span><b>พระทัย</b> <i>(ใจ)</i></span></div></div></div>
+  <div class="fc nope" data-b="3"><div class="big">ไม่ใช้ พระ<small>นำหน้า</small></div><div>
+    <h4>สำหรับ <b>หม่อมเจ้า</b></h4>
+    <div class="fx"><span><b>หัตถ์</b></span><span><b>กร</b></span><span><b>ศพ</b></span></div></div></div>
+</div>
+</section>
+<section class="slide s-mx" data-title="คำนามราชาศัพท์ที่ควรศึกษา (๑)">
+<h2 class="h rise" style="--d:0">คำนามราชาศัพท์ที่ควรศึกษา</h2><div class="mx" style="--n:4;--rh:74px;--pf:25px;--lc:330px"><div class="mxl" style="grid-row:2;--i:0;--c:#8C6522;--t:#FBF4E4"><span>๑</span><div>พระมหากษัตริย์</div></div><div class="mxr" style="grid-row:2"></div><div class="mxl" style="grid-row:3;--i:1;--c:#9F7731;--t:#FBF4E4"><span>๒</span><div>สมเด็จพระบรมราชชนนี<br>พันปีหลวง</div></div><div class="mxr" style="grid-row:3"></div><div class="mxl" style="grid-row:4;--i:2;--c:#B28B46;--t:#FFF8EA"><span>๓</span><div>สมเด็จพระบรมราชินี</div></div><div class="mxr" style="grid-row:4"></div><div class="mxl" style="grid-row:5;--i:3;--c:#C2A060;--t:#2C2521"><span>๔</span><div>สมเด็จพระกนิษฐาธิราชเจ้า&nbsp;ฯ</div></div><div class="mxr" style="grid-row:5"></div><div class="mxl" style="grid-row:6;--i:4;--c:#D3B67E;--t:#2C2521"><span>๕</span><div>สมเด็จเจ้าฟ้า</div></div><div class="mxr" style="grid-row:6"></div><div class="mxl" style="grid-row:7;--i:5;--c:#E2CB9C;--t:#2C2521"><span>๖</span><div>พระองค์เจ้า</div></div><div class="mxr" style="grid-row:7"></div><div class="mxl" style="grid-row:8;--i:6;--c:#EEDDB4;--t:#2C2521"><span>๗</span><div>หม่อมเจ้า</div></div><div class="mxr" style="grid-row:8"></div><div class="mxh" style="grid-column:2" data-b="1" data-fx="down">คำสอน</div><div class="mxp hi" style="grid-column:2;grid-row:2/3;--d:1" data-b="1" data-fx="pop">พระบรมราโชวาท</div><div class="mxp" style="grid-column:2;grid-row:3/6;--d:2" data-b="1" data-fx="pop">พระราโชวาท</div><div class="mxp" style="grid-column:2;grid-row:6/8;--d:5" data-b="1" data-fx="pop">พระโอวาท</div><div class="mxe" style="grid-column:2;grid-row:8/9;--d:7" data-b="1" data-fx="fade"></div><div class="mxh" style="grid-column:3" data-b="2" data-fx="down">ความคิด</div><div class="mxp hi" style="grid-column:3;grid-row:2/6;--d:1" data-b="2" data-fx="pop">พระราชดำริ</div><div class="mxp" style="grid-column:3;grid-row:6/8;--d:5" data-b="2" data-fx="pop">พระดำริ</div><div class="mxe" style="grid-column:3;grid-row:8/9;--d:7" data-b="2" data-fx="fade"></div><div class="mxh" style="grid-column:4" data-b="3" data-fx="down">จดหมาย</div><div class="mxp hi" style="grid-column:4;grid-row:2/6;--d:1" data-b="3" data-fx="pop">พระราชหัตถเลขา</div><div class="mxp" style="grid-column:4;grid-row:6/8;--d:5" data-b="3" data-fx="pop">ลายพระหัตถ์</div><div class="mxe" style="grid-column:4;grid-row:8/9;--d:7" data-b="3" data-fx="fade"></div><div class="mxh" style="grid-column:5" data-b="4" data-fx="down">อายุ…ปี</div><div class="mxp hi" style="grid-column:5;grid-row:2/5;--d:1" data-b="4" data-fx="pop">พระชนมพรรษา<br>…พรรษา</div><div class="mxp" style="grid-column:5;grid-row:5/6;--d:4" data-b="4" data-fx="pop">พระชนมายุ…พรรษา</div><div class="mxp" style="grid-column:5;grid-row:6/8;--d:5" data-b="4" data-fx="pop">พระชันษา…ปี</div><div class="mxp" style="grid-column:5;grid-row:8/9;--d:7" data-b="4" data-fx="pop">ชันษา…ปี</div></div><p class="mxnote">อ่านจากบนลงล่างตามลำดับชั้น · ช่องเส้นประ คือ ในตารางไม่ได้ระบุคำไว้</p>
+</section>
+<section class="slide s-mx" data-title="คำนามราชาศัพท์ที่ควรศึกษา (๒)">
+<h2 class="h rise" style="--d:0">คำนามราชาศัพท์ที่ควรศึกษา (ต่อ)</h2><div class="mx" style="--n:3;--rh:74px;--pf:25px;--lc:330px"><div class="mxl" style="grid-row:2;--i:0;--c:#8C6522;--t:#FBF4E4"><span>๑</span><div>พระมหากษัตริย์</div></div><div class="mxr" style="grid-row:2"></div><div class="mxl" style="grid-row:3;--i:1;--c:#9F7731;--t:#FBF4E4"><span>๒</span><div>สมเด็จพระบรมราชชนนี<br>พันปีหลวง</div></div><div class="mxr" style="grid-row:3"></div><div class="mxl" style="grid-row:4;--i:2;--c:#B28B46;--t:#FFF8EA"><span>๓</span><div>สมเด็จพระบรมราชินี</div></div><div class="mxr" style="grid-row:4"></div><div class="mxl" style="grid-row:5;--i:3;--c:#C2A060;--t:#2C2521"><span>๔</span><div>สมเด็จพระกนิษฐาธิราชเจ้า&nbsp;ฯ</div></div><div class="mxr" style="grid-row:5"></div><div class="mxl" style="grid-row:6;--i:4;--c:#D3B67E;--t:#2C2521"><span>๕</span><div>สมเด็จเจ้าฟ้า</div></div><div class="mxr" style="grid-row:6"></div><div class="mxl" style="grid-row:7;--i:5;--c:#E2CB9C;--t:#2C2521"><span>๖</span><div>พระองค์เจ้า</div></div><div class="mxr" style="grid-row:7"></div><div class="mxl" style="grid-row:8;--i:6;--c:#EEDDB4;--t:#2C2521"><span>๗</span><div>หม่อมเจ้า</div></div><div class="mxr" style="grid-row:8"></div><div class="mxh" style="grid-column:2" data-b="1" data-fx="down">รูปถ่าย</div><div class="mxp hi" style="grid-column:2;grid-row:2/3;--d:1" data-b="1" data-fx="pop">พระบรมฉายาลักษณ์</div><div class="mxp" style="grid-column:2;grid-row:3/6;--d:2" data-b="1" data-fx="pop">พระฉายาลักษณ์</div><div class="mxp" style="grid-column:2;grid-row:6/8;--d:5" data-b="1" data-fx="pop">พระรูป</div><div class="mxe" style="grid-column:2;grid-row:8/9;--d:7" data-b="1" data-fx="fade"></div><div class="mxh" style="grid-column:3" data-b="2" data-fx="down">รูปเขียนเหมือนจริง</div><div class="mxp hi" style="grid-column:3;grid-row:2/3;--d:1" data-b="2" data-fx="pop">พระบรมฉายาสาทิสลักษณ์</div><div class="mxp" style="grid-column:3;grid-row:3/6;--d:2" data-b="2" data-fx="pop">พระฉายาสาทิสลักษณ์</div><div class="mxp" style="grid-column:3;grid-row:6/8;--d:5" data-b="2" data-fx="pop">พระรูปเขียน</div><div class="mxe" style="grid-column:3;grid-row:8/9;--d:7" data-b="2" data-fx="fade"></div><div class="mxh" style="grid-column:4" data-b="3" data-fx="down">การอุปถัมภ์</div><div class="mxp hi" style="grid-column:4;grid-row:2/3;--d:1" data-b="3" data-fx="pop">พระบรมราชูปถัมภ์</div><div class="mxp" style="grid-column:4;grid-row:3/4;--d:2" data-b="3" data-fx="pop">พระบรมราชินูปถัมภ์</div><div class="mxp" style="grid-column:4;grid-row:4/6;--d:3" data-b="3" data-fx="pop">พระราชูปถัมภ์</div><div class="mxp" style="grid-column:4;grid-row:6/8;--d:5" data-b="3" data-fx="pop">พระอุปถัมภ์</div><div class="mxe" style="grid-column:4;grid-row:8/9;--d:7" data-b="3" data-fx="fade"></div></div><p class="mxnote">อ่านจากบนลงล่างตามลำดับชั้น · ช่องเส้นประ คือ ในตารางไม่ได้ระบุคำไว้</p>
+</section>
+<section class="slide s-tree" data-title="หมวดราชตระกูล">
+<h2 class="h rise" style="--d:0">ตัวอย่างคำนามราชาศัพท์ · <span class="k">หมวดราชตระกูล</span></h2><svg class="dia" viewBox="0 0 1440 640" role="img" aria-label="แผนภาพคำราชาศัพท์หมวดราชตระกูล"><g data-b="1" data-fx="fade"><path class="e ld" pathLength="1" d="M678 192H762"/><path class="e ld" pathLength="1" d="M720 192V294"/><rect class="nb" x="482.0" y="152.0" width="196" height="80" rx="16"/><text class="w" x="580" y="188.0" text-anchor="middle">พระบิดา</text><text class="m" x="580" y="216.0" text-anchor="middle">พ่อ</text><rect class="nb" x="762.0" y="152.0" width="196" height="80" rx="16"/><text class="w" x="860" y="188.0" text-anchor="middle">พระมารดา</text><text class="m" x="860" y="216.0" text-anchor="middle">แม่</text></g><g data-b="2" data-fx="fade"><path class="e ld" pathLength="1" d="M698 52H742"/><path class="e ld" pathLength="1" d="M720 52V122"/><path class="e ld" pathLength="1" d="M580 122H860"/><path class="e ld" pathLength="1" d="M580 122V152"/><path class="e ld" pathLength="1" d="M860 122V152"/><rect class="nb" x="502.0" y="12.0" width="196" height="80" rx="16"/><text class="w" x="600" y="48.0" text-anchor="middle">พระอัยกา</text><text class="m" x="600" y="76.0" text-anchor="middle">ปู่ · ตา</text><rect class="nb" x="742.0" y="12.0" width="196" height="80" rx="16"/><text class="w" x="840" y="48.0" text-anchor="middle">พระอัยยิกา</text><text class="m" x="840" y="76.0" text-anchor="middle">ย่า · ยาย</text></g><g data-b="3" data-fx="fade"><path class="e ld" pathLength="1" d="M110 122H580"/><path class="e ld" pathLength="1" d="M860 122H1330"/><path class="e ld" pathLength="1" d="M110 122V152"/><path class="e ld" pathLength="1" d="M335 122V152"/><path class="e ld" pathLength="1" d="M1105 122V152"/><path class="e ld" pathLength="1" d="M1330 122V152"/><rect class="nb" x="10.0" y="152.0" width="200" height="80" rx="16"/><text class="w" x="110" y="188.0" text-anchor="middle">พระปิตุลา</text><text class="m" x="110" y="216.0" text-anchor="middle">ลุง · อา (ฝ่ายพ่อ)</text><rect class="nb" x="235.0" y="152.0" width="200" height="80" rx="16"/><text class="w" x="335" y="188.0" text-anchor="middle">พระปิตุจฉา</text><text class="m" x="335" y="216.0" text-anchor="middle">ป้า · อา (ฝ่ายพ่อ)</text><rect class="nb" x="1005.0" y="152.0" width="200" height="80" rx="16"/><text class="w" x="1105" y="188.0" text-anchor="middle">พระมาตุลา</text><text class="m" x="1105" y="216.0" text-anchor="middle">ลุง · น้า (ฝ่ายแม่)</text><rect class="nb" x="1230.0" y="152.0" width="200" height="80" rx="16"/><text class="w" x="1330" y="188.0" text-anchor="middle">พระมาตุจฉา</text><text class="m" x="1330" y="216.0" text-anchor="middle">ป้า · น้า (ฝ่ายแม่)</text></g><g data-b="4" data-fx="fade"><path class="e ld" pathLength="1" d="M470 262H1210"/><path class="e ld" pathLength="1" d="M470 262V294"/><path class="e ld" pathLength="1" d="M970 262V294"/><path class="e ld" pathLength="1" d="M1210 262V294"/><path class="e ld" pathLength="1" d="M110 232V262H172V296"/><rect class="nb" x="54.0" y="294.0" width="236" height="104" rx="16"/><text class="w" x="172" y="330.0" text-anchor="middle">พระภคินี</text><text class="m" x="172" y="358.0" text-anchor="middle">พี่สาว น้องสาว</text><text class="m" x="172" y="382.0" text-anchor="middle">ที่เป็นลูกพี่ลูกน้อง</text><rect class="nb" x="372.0" y="294.0" width="196" height="80" rx="16"/><text class="w" x="470" y="330.0" text-anchor="middle">พระเชษฐา</text><text class="m" x="470" y="358.0" text-anchor="middle">พี่ชาย</text><rect class="nb" x="872.0" y="294.0" width="196" height="80" rx="16"/><text class="w" x="970" y="330.0" text-anchor="middle">พระอนุชา</text><text class="m" x="970" y="358.0" text-anchor="middle">น้องชาย</text><rect class="nb" x="1112.0" y="294.0" width="196" height="80" rx="16"/><text class="w" x="1210" y="330.0" text-anchor="middle">พระกนิษฐา</text><text class="m" x="1210" y="358.0" text-anchor="middle">น้องสาว</text></g><g data-b="5" data-fx="fade"><path class="e ld" pathLength="1" d="M720 374V408"/><path class="e ld" pathLength="1" d="M600 408H840"/><path class="e ld" pathLength="1" d="M600 408V428"/><path class="e ld" pathLength="1" d="M840 408V428"/><path class="e ld" pathLength="1" d="M600 508V532H840V508"/><path class="e ld" pathLength="1" d="M720 532V552"/><rect class="nb" x="502.0" y="428.0" width="196" height="80" rx="16"/><text class="w" x="600" y="464.0" text-anchor="middle">พระโอรส</text><text class="m" x="600" y="492.0" text-anchor="middle">ลูกชาย</text><rect class="nb" x="742.0" y="428.0" width="196" height="80" rx="16"/><text class="w" x="840" y="464.0" text-anchor="middle">พระธิดา</text><text class="m" x="840" y="492.0" text-anchor="middle">ลูกสาว</text><rect class="nb" x="610.0" y="552.0" width="220" height="80" rx="16"/><text class="w" x="720" y="588.0" text-anchor="middle">พระนัดดา</text><text class="m" x="720" y="616.0" text-anchor="middle">หลานชาย · หลานสาว</text></g><g class="self"><rect class="nb" x="622.0" y="294.0" width="196" height="80" rx="16"/><text class="w" x="720" y="344" text-anchor="middle">ตนเอง</text></g></svg>
+</section>
+<section class="slide s-face" data-title="หมวดอวัยวะ · ใบหน้า">
+<h2 class="h rise" style="--d:0">ตัวอย่างคำนามราชาศัพท์ · <span class="k">หมวดอวัยวะ</span> (ใบหน้า)</h2><svg class="dia" viewBox="0 0 1440 640" role="img" aria-label="ภาพใบหน้าพร้อมคำราชาศัพท์"><defs><clipPath id="mc"><path d="M662 440Q720 452 778 440Q770 502 720 506Q670 502 662 440Z"/></clipPath></defs>
+<path d="M470 640C490 585 580 560 650 556L790 556C860 560 950 585 970 640Z" fill="#DDE1EE" stroke="#2C2521" stroke-width="4"/>
+<path d="M680 500V566Q720 590 760 566V500Z" fill="#F2D2B6" stroke="#2C2521" stroke-width="4"/>
+<ellipse cx="557" cy="352" rx="28" ry="46" fill="#F2D2B6" stroke="#2C2521" stroke-width="4"/>
+<ellipse cx="883" cy="352" rx="28" ry="46" fill="#F2D2B6" stroke="#2C2521" stroke-width="4"/>
+<path d="M556 334Q544 352 556 370M884 334Q896 352 884 370" fill="none" stroke="#C99A7E" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="720" cy="330" rx="165" ry="200" fill="#F2D2B6" stroke="#2C2521" stroke-width="4"/>
+<path d="M556 332C538 170 650 98 728 100C842 104 906 190 885 332C874 262 846 222 802 206C760 238 690 242 640 222C600 238 572 278 556 332Z" fill="#3B2F2A"/>
+<path d="M624 292Q656 272 692 286M748 286Q784 272 816 292" fill="none" stroke="#3B2F2A" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="658" cy="332" rx="25" ry="15" fill="#fff" stroke="#2C2521" stroke-width="3"/><circle cx="660" cy="333" r="10" fill="#3B2F2A"/><circle cx="664" cy="329" r="3" fill="#fff"/>
+<ellipse cx="782" cy="332" rx="25" ry="15" fill="#fff" stroke="#2C2521" stroke-width="3"/><circle cx="784" cy="333" r="10" fill="#3B2F2A"/><circle cx="788" cy="329" r="3" fill="#fff"/>
+<path d="M716 352C710 382 700 394 704 402C712 410 730 410 740 402" fill="none" stroke="#2C2521" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="614" cy="412" r="27" fill="#E9A3A0" opacity=".55"/><circle cx="826" cy="412" r="27" fill="#E9A3A0" opacity=".55"/>
+<path d="M662 440Q720 452 778 440Q770 502 720 506Q670 502 662 440Z" fill="#7E2F35"/>
+<g clip-path="url(#mc)"><path d="M650 434Q720 450 790 434V462Q720 476 650 462Z" fill="#fff"/><ellipse cx="720" cy="496" rx="38" ry="17" fill="#E07B7F"/></g>
+<path d="M662 440Q720 452 778 440Q770 502 720 506Q670 502 662 440Z" fill="none" stroke="#2C2521" stroke-width="4" stroke-linejoin="round"/><g data-b="1" data-fx="fade" style="--d:0"><path class="lk ld" pathLength="1" d="M471 106 L608 170"/><circle class="dot" cx="608" cy="170" r="7"/><text class="lw" x="455" y="114" text-anchor="end">พระเกศา</text><text class="lm" x="455" y="144" text-anchor="end">เส้นผม</text></g><g data-b="1" data-fx="fade" style="--d:1"><path class="lk ld" pathLength="1" d="M471 214 L626 287"/><circle class="dot" cx="626" cy="287" r="7"/><text class="lw" x="455" y="222" text-anchor="end">พระขนง</text><text class="lm" x="455" y="252" text-anchor="end">คิ้ว</text></g><g data-b="1" data-fx="fade" style="--d:2"><path class="lk ld" pathLength="1" d="M471 322 L636 333"/><circle class="dot" cx="636" cy="333" r="7"/><text class="lw" x="455" y="330" text-anchor="end">พระเนตร</text><text class="lm" x="455" y="360" text-anchor="end">ตา</text></g><g data-b="2" data-fx="fade" style="--d:0"><path class="lk ld" pathLength="1" d="M969 214 L906 352"/><circle class="dot" cx="906" cy="352" r="7"/><text class="lw" x="985" y="222" text-anchor="start">พระกรรณ</text><text class="lm" x="985" y="252" text-anchor="start">หู</text></g><g data-b="2" data-fx="fade" style="--d:1"><path class="lk ld" pathLength="1" d="M969 322 L734 394"/><circle class="dot" cx="734" cy="394" r="7"/><text class="lw" x="985" y="330" text-anchor="start">พระนาสิก</text><text class="lm" x="985" y="360" text-anchor="start">จมูก</text></g><g data-b="2" data-fx="fade" style="--d:2"><path class="lk ld" pathLength="1" d="M471 430 L602 414"/><circle class="dot" cx="602" cy="414" r="7"/><text class="lw" x="455" y="438" text-anchor="end">พระปราง</text><text class="lm" x="455" y="468" text-anchor="end">แก้ม</text></g><g data-b="3" data-fx="fade" style="--d:0"><path class="lk ld" pathLength="1" d="M471 538 L668 452"/><circle class="dot" cx="668" cy="452" r="7"/><text class="lw" x="455" y="546" text-anchor="end">พระโอษฐ์</text><text class="lm" x="455" y="576" text-anchor="end">ปาก</text></g><g data-b="3" data-fx="fade" style="--d:1"><path class="lk ld" pathLength="1" d="M969 430 L748 452"/><circle class="dot" cx="748" cy="452" r="7"/><text class="lw" x="985" y="438" text-anchor="start">พระทนต์</text><text class="lm" x="985" y="468" text-anchor="start">ฟัน</text></g><g data-b="3" data-fx="fade" style="--d:2"><path class="lk ld" pathLength="1" d="M969 538 L724 496"/><circle class="dot" cx="724" cy="496" r="7"/><text class="lw" x="985" y="546" text-anchor="start">พระชิวหา</text><text class="lm" x="985" y="576" text-anchor="start">ลิ้น</text></g></svg>
+</section>
+<section class="slide s-body" data-title="หมวดอวัยวะ · ร่างกาย">
+<h2 class="h rise" style="--d:0">ตัวอย่างคำนามราชาศัพท์ · <span class="k">หมวดอวัยวะ</span> (ร่างกาย)</h2><svg class="dia" viewBox="0 0 1440 640" role="img" aria-label="ภาพร่างกายพร้อมคำราชาศัพท์"><path d="M690 330L682 560" fill="none" stroke="#2C2521" stroke-width="50" stroke-linecap="round"/><path d="M690 330L682 560" fill="none" stroke="#5A5F78" stroke-width="42" stroke-linecap="round"/><path d="M750 330L758 560" fill="none" stroke="#2C2521" stroke-width="50" stroke-linecap="round"/><path d="M750 330L758 560" fill="none" stroke="#5A5F78" stroke-width="42" stroke-linecap="round"/><ellipse cx="670" cy="590" rx="38" ry="17" fill="#F2D2B6" stroke="#2C2521" stroke-width="4"/><ellipse cx="770" cy="590" rx="38" ry="17" fill="#F2D2B6" stroke="#2C2521" stroke-width="4"/><path d="M636 300L804 300L812 356L628 356Z" fill="#5A5F78" stroke="#2C2521" stroke-width="4" stroke-linejoin="round"/><path d="M652 200Q614 266 600 366" fill="none" stroke="#2C2521" stroke-width="38" stroke-linecap="round"/><path d="M652 200Q614 266 600 366" fill="none" stroke="#F2D2B6" stroke-width="30" stroke-linecap="round"/><path d="M788 200Q826 266 840 366" fill="none" stroke="#2C2521" stroke-width="38" stroke-linecap="round"/><path d="M788 200Q826 266 840 366" fill="none" stroke="#F2D2B6" stroke-width="30" stroke-linecap="round"/><path d="M836 386L826 418" fill="none" stroke="#2C2521" stroke-width="16" stroke-linecap="round"/><path d="M836 386L826 418" fill="none" stroke="#F2D2B6" stroke-width="8" stroke-linecap="round"/><path d="M846 390L842 424" fill="none" stroke="#2C2521" stroke-width="16" stroke-linecap="round"/><path d="M846 390L842 424" fill="none" stroke="#F2D2B6" stroke-width="8" stroke-linecap="round"/><path d="M856 389L860 422" fill="none" stroke="#2C2521" stroke-width="16" stroke-linecap="round"/><path d="M856 389L860 422" fill="none" stroke="#F2D2B6" stroke-width="8" stroke-linecap="round"/><path d="M864 382L874 410" fill="none" stroke="#2C2521" stroke-width="16" stroke-linecap="round"/><path d="M864 382L874 410" fill="none" stroke="#F2D2B6" stroke-width="8" stroke-linecap="round"/><path d="M826 374L812 386" fill="none" stroke="#2C2521" stroke-width="16" stroke-linecap="round"/><path d="M826 374L812 386" fill="none" stroke="#F2D2B6" stroke-width="8" stroke-linecap="round"/><circle cx="598" cy="382" r="21" fill="#F2D2B6" stroke="#2C2521" stroke-width="4"/><circle cx="844" cy="378" r="20" fill="#F2D2B6" stroke="#2C2521" stroke-width="4"/><rect x="704" y="140" width="32" height="50" rx="8" fill="#F2D2B6" stroke="#2C2521" stroke-width="4"/><path d="M640 186Q720 172 800 186L814 312Q720 326 626 312Z" fill="#DDE1EE" stroke="#2C2521" stroke-width="4" stroke-linejoin="round"/><path d="M650 198Q636 224 628 248" fill="none" stroke="#2C2521" stroke-width="44" stroke-linecap="round"/><path d="M650 198Q636 224 628 248" fill="none" stroke="#DDE1EE" stroke-width="36" stroke-linecap="round"/><path d="M790 198Q804 224 812 248" fill="none" stroke="#2C2521" stroke-width="44" stroke-linecap="round"/><path d="M790 198Q804 224 812 248" fill="none" stroke="#DDE1EE" stroke-width="36" stroke-linecap="round"/><path d="M702 182L720 208L738 182" fill="none" stroke="#2C2521" stroke-width="4" stroke-linejoin="round"/><circle cx="720" cy="92" r="60" fill="#F2D2B6" stroke="#2C2521" stroke-width="4"/><path d="M660 94C655 38 700 22 722 24C762 24 787 48 781 94C770 66 746 56 720 60C694 56 672 66 660 94Z" fill="#3B2F2A"/><circle cx="700" cy="98" r="5" fill="#2C2521"/><circle cx="740" cy="98" r="5" fill="#2C2521"/><path d="M704 120Q720 132 736 120" fill="none" stroke="#2C2521" stroke-width="4" stroke-linecap="round"/><g data-b="1" data-fx="fade" style="--d:0"><path class="lk ld" pathLength="1" d="M486 58 L676 46"/><circle class="dot" cx="676" cy="46" r="7"/><text class="lw" x="470" y="66" text-anchor="end">พระเศียร</text><text class="lm" x="470" y="96" text-anchor="end">หัว</text></g><g data-b="1" data-fx="fade" style="--d:1"><path class="lk ld" pathLength="1" d="M954 100 L752 104"/><circle class="dot" cx="752" cy="104" r="7"/><text class="lw" x="970" y="108" text-anchor="start">พระพักตร์</text><text class="lm" x="970" y="138" text-anchor="start">หน้า</text></g><g data-b="1" data-fx="fade" style="--d:2"><path class="lk ld" pathLength="1" d="M486 170 L706 168"/><circle class="dot" cx="706" cy="168" r="7"/><text class="lw" x="470" y="178" text-anchor="end">พระศอ</text><text class="lm" x="470" y="208" text-anchor="end">คอ</text></g><g data-b="2" data-fx="fade" style="--d:0"><path class="lk ld" pathLength="1" d="M486 280 L616 272"/><circle class="dot" cx="616" cy="272" r="7"/><text class="lw" x="470" y="288" text-anchor="end">พระพาหา</text><text class="lm" x="470" y="318" text-anchor="end">แขน</text></g><g data-b="2" data-fx="fade" style="--d:1"><path class="lk ld" pathLength="1" d="M954 238 L760 244"/><circle class="dot" cx="760" cy="244" r="7"/><text class="lw" x="970" y="246" text-anchor="start">พระอุระ</text><text class="lm" x="970" y="276" text-anchor="start">อก</text></g><g data-b="2" data-fx="fade" style="--d:2"><path class="lk ld" pathLength="1" d="M486 390 L594 384"/><circle class="dot" cx="594" cy="384" r="7"/><text class="lw" x="470" y="398" text-anchor="end">พระหัตถ์</text><text class="lm" x="470" y="428" text-anchor="end">มือ</text></g><g data-b="2" data-fx="fade" style="--d:3"><path class="lk ld" pathLength="1" d="M954 388 L866 416"/><circle class="dot" cx="866" cy="416" r="7"/><text class="lw" x="970" y="396" text-anchor="start">นิ้วพระหัตถ์</text><text class="lm" x="970" y="426" text-anchor="start">นิ้วมือ</text></g><g data-b="3" data-fx="fade" style="--d:0"><path class="lk ld" pathLength="1" d="M486 500 L684 480"/><circle class="dot" cx="684" cy="480" r="7"/><text class="lw" x="470" y="508" text-anchor="end">พระเพลา</text><text class="lm" x="470" y="538" text-anchor="end">ขา</text></g><g data-b="3" data-fx="fade" style="--d:1"><path class="lk ld" pathLength="1" d="M954 548 L792 590"/><circle class="dot" cx="792" cy="590" r="7"/><text class="lw" x="970" y="556" text-anchor="start">พระบาท</text><text class="lm" x="970" y="586" text-anchor="start">เท้า</text></g></svg>
+</section>
+<section class="slide s-obj" data-title="หมวดเครื่องใช้ เครื่องประดับ">
+<div class="fhead"><h2 class="h rise" style="--d:0">ตัวอย่างคำนามราชาศัพท์ · <span class="k">หมวดเครื่องใช้ เครื่องประดับ</span></h2><button class="allbtn" type="button" data-all>เฉลยทั้งหมด</button></div>
+<p class="hint rise" style="--d:1">กดทีละครั้ง หรือแตะการ์ด เพื่อดูคำราชาศัพท์</p>
+<div class="fgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button class="flip ob" type="button" data-b="1" aria-label="เตียงนอน"><span class="fi"><span class="fa"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M3 6v15" stroke="currentColor" fill="none"/><path d="M21 11v10" stroke="currentColor" fill="none"/><rect x="3" y="13" width="18" height="5" rx="1.2" fill="#E2C98F" stroke="currentColor"/><rect x="6.5" y="9" width="5" height="4" rx="1" fill="none" stroke="currentColor"/></g></svg><b>เตียงนอน</b><small>ราชาศัพท์คือ ?</small></span><span class="fb pb"><img src="img-o-bed.jpg" alt=""><span class="lab"><b>พระแท่นบรรทม</b><span>เตียงนอน</span></span></span></span></button><button class="flip ob" type="button" data-b="2" aria-label="หมอน"><span class="fi"><span class="fa"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M3 5.5Q5 6.5 6.5 6Q12 4.5 17.5 6Q19 6.5 21 5.5Q20 8 20.5 9.5Q22 12 20.5 14.5Q20 16 21 18.5Q19 17.5 17.5 18Q12 19.5 6.5 18Q5 17.5 3 18.5Q4 16 3.5 14.5Q2 12 3.5 9.5Q4 8 3 5.5Z" fill="#E2C98F" stroke="currentColor"/><path d="M7.5 11.5Q12 13 16.5 11.5" fill="none" stroke="currentColor"/></g></svg><b>หมอน</b><small>ราชาศัพท์คือ ?</small></span><span class="fb pb"><img src="img-o-pillow.jpg" alt=""><span class="lab"><b>พระเขนย</b><span>หมอน</span></span></span></span></button><button class="flip ob" type="button" data-b="3" aria-label="เก้าอี้"><span class="fi"><span class="fa"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M7 11V5.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2V11M5 19v2M19 19v2" fill="none" stroke="currentColor"/><rect x="3" y="11" width="4" height="8" rx="1.2" fill="none" stroke="currentColor"/><rect x="17" y="11" width="4" height="8" rx="1.2" fill="none" stroke="currentColor"/><rect x="7" y="15" width="10" height="4" rx="1" fill="#E2C98F" stroke="currentColor"/></g></svg><b>เก้าอี้</b><small>ราชาศัพท์คือ ?</small></span><span class="fb pb"><img src="img-o-armchair.jpg" alt=""><span class="lab"><b>พระเก้าอี้</b><span>เก้าอี้</span></span></span></span></button><button class="flip ob" type="button" data-b="4" aria-label="แว่นตา"><span class="fi"><span class="fa"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M3 11l3-5h3M21 11l-3-5h-3M10 12.5q2-2 4 0" fill="none" stroke="currentColor"/><path d="M3 11h7v3.5a3.5 3.5 0 0 1-7 0z" fill="#E2C98F" stroke="currentColor"/><path d="M14 11h7v3.5a3.5 3.5 0 0 1-7 0z" fill="#E2C98F" stroke="currentColor"/></g></svg><b>แว่นตา</b><small>ราชาศัพท์คือ ?</small></span><span class="fb pb"><img src="img-o-eyeglasses.jpg" alt=""><span class="lab"><b>ฉลองพระเนตร</b><span>แว่นตา</span></span></span></span></button><button class="flip ob" type="button" data-b="5" aria-label="ผ้าห่ม"><span class="fi"><span class="fa"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M5 4.5Q12 4 18.5 4.5C22 4.5 22 10 19 11Q21 11 21 13Q21 15 19 15Q21 15 21 17Q21 19.5 18.5 19.5H5Q3 19.5 3 17.5V6.5Q3 4.5 5 4.5Z" fill="#E2C98F" stroke="currentColor"/><path d="M3 11Q11 11.5 19 11" fill="none" stroke="currentColor"/><path d="M3 15Q11 15.5 19 15" fill="none" stroke="currentColor"/><path d="M6.5 7.75Q11.5 7.25 16.5 7.75" fill="none" stroke="currentColor"/><path d="M5 19.5L4 21.5" stroke="currentColor" fill="none"/><path d="M8 19.5L7 21.5" stroke="currentColor" fill="none"/></g></svg><b>ผ้าห่ม</b><small>ราชาศัพท์คือ ?</small></span><span class="fb pb"><img src="img-o-blanket.jpg" alt=""><span class="lab"><b>ผ้าคลุมพระองค์</b><span>ผ้าห่ม</span></span></span></span></button><button class="flip ob" type="button" data-b="6" aria-label="ถุงเท้า"><span class="fi"><span class="fa"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M2.6 3.5H7V12Q7 14.2 9 14.2Q10.8 14.2 10.8 16.6V17.8Q10.8 20.6 8.2 20.6H5.2Q2.6 20.6 2.6 17.8Z" fill="#E2C98F" stroke="currentColor"/><path d="M2.6 6.6H7" fill="none" stroke="currentColor"/><path d="M21.4 3.5H17V12Q17 14.2 15 14.2Q13.2 14.2 13.2 16.6V17.8Q13.2 20.6 15.8 20.6H18.8Q21.4 20.6 21.4 17.8Z" fill="#E2C98F" stroke="currentColor"/><path d="M21.4 6.6H17" fill="none" stroke="currentColor"/></g></svg><b>ถุงเท้า</b><small>ราชาศัพท์คือ ?</small></span><span class="fb pb"><img src="img-o-socks.jpg" alt=""><span class="lab"><b>ถุงพระบาท</b><span>ถุงเท้า</span></span></span></span></button><button class="flip ob" type="button" data-b="7" aria-label="แหวน"><span class="fi"><span class="fa"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M7.5 9.5a7 7 0 1 0 9 0" fill="none" stroke="currentColor"/><path d="M9 3h6l3 4-6 4-6-4z" fill="#E2C98F" stroke="currentColor"/><path d="M6 7h12" fill="none" stroke="currentColor"/></g></svg><b>แหวน</b><small>ราชาศัพท์คือ ?</small></span><span class="fb pb"><img src="img-o-ring.jpg" alt=""><span class="lab"><b>พระธำมรงค์</b><span>แหวน</span></span></span></span></button><button class="flip ob" type="button" data-b="8" aria-label="ต่างหู"><span class="fi"><span class="fa"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M9 5.5V5a3 3 0 0 1 6 0c0 1.5-3 1-3 2.5" fill="none" stroke="currentColor"/><path d="M12 7.5a6 6 0 1 1 0 12a6 6 0 1 1 0-12Z M12 11a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5Z" fill-rule="evenodd" fill="#E2C98F" stroke="currentColor"/><circle cx="12" cy="20.5" r="1.5" fill="currentColor"/></g></svg><b>ต่างหู</b><small>ราชาศัพท์คือ ?</small></span><span class="fb pb"><img src="img-o-earring.jpg" alt=""><span class="lab"><b>ตุ้มพระกรรณ</b><span>ต่างหู</span></span></span></span></button></div>
+</section>
+<section class="slide s-pro1" data-title="๔.๑.๒ คำสรรพนาม · บุรุษที่ ๑">
+<h2 class="h rise" style="--d:0"><span class="no">๔.๑.๒</span>คำสรรพนาม · <span class="k">บุรุษที่ ๑</span></h2>
+<p class="lead rise" style="--d:1">มีเฉพาะบุรุษสรรพนามที่ต้องเปลี่ยน · ผู้พูดคือ<b>พระบรมวงศานุวงศ์และบุคคลทั่วไป</b> เลือกใช้ตามผู้ฟัง</p>
+<div class="pt">
+  <div class="ph"><span>คำสรรพนาม</span><span>ใช้เมื่อผู้ฟังเป็น</span></div>
+  <div class="pr" data-b="1"><div class="pw"><b>ข้าพระพุทธเจ้า</b></div><div class="pl">พระมหากษัตริย์ · พระบรมวงศ์ · พระบรมวงศ์ชั้นพระองค์เจ้า</div></div>
+  <div class="pr" data-b="2"><div class="pw"><b>เกล้ากระหม่อม</b><i>ชาย</i><b>เกล้ากระหม่อมฉัน</b><i>หญิง</i></div><div class="pl">พระอนุวงศ์ชั้นพระเจ้าวรวงศ์เธอ พระองค์เจ้า และพระวรวงศ์เธอ พระองค์เจ้า (ที่ทรงกรม) · สมเด็จพระสังฆราช</div></div>
+  <div class="pr" data-b="3"><div class="pw"><b>กระหม่อม</b><i>ชาย</i><b>หม่อมฉัน</b><i>หญิง</i></div><div class="pl">พระวรวงศ์เธอ พระองค์เจ้า (ที่มิได้ทรงกรม) · หม่อมเจ้า</div></div>
+</div>
+<div class="pn" data-b="4">
+  <h5>ในรัชกาลปัจจุบัน (ตามเชิงอรรถในหนังสือ)</h5>
+  <span><b>พระบรมวงศ์</b> หมายถึง สมเด็จพระบรมราชชนนีพันปีหลวง สมเด็จพระบรมราชินี สมเด็จพระกนิษฐาธิราชเจ้า ฯ สมเด็จเจ้าฟ้า ฯ กรมพระศรีสวางควัฒน ฯ สมเด็จพระเจ้าลูกเธอ เจ้าฟ้ากรมหลวงราชสาริณีสิริพัชร ฯ สมเด็จพระเจ้าลูกเธอ เจ้าฟ้าสิริวัณณวรี ฯ และสมเด็จพระเจ้าลูกยาเธอ เจ้าฟ้าทีปังกรรัศมีโชติ ฯ</span>
+  <span><b>พระบรมวงศ์ชั้นพระองค์เจ้า</b> คือ พระเจ้าวรวงศ์เธอ ฯ กรมหมื่นสุทธนารีนาถ<br><b>พระอนุวงศ์ชั้นพระเจ้าวรวงศ์เธอ พระองค์เจ้า</b> คือ พระองค์เจ้าสิริภาจุฑาภรณ์ พระองค์เจ้าอทิตยาทรกิติคุณ<br><b>พระวรวงศ์เธอ พระองค์เจ้า (ที่มิได้ทรงกรม)</b> คือ พระวรวงศ์เธอ พระองค์เจ้าเฉลิมศึกยุคล</span>
+</div>
+</section>
+<section class="slide s-pro2" data-title="คำสรรพนาม · บุรุษที่ ๒ และ ๓">
+<h2 class="h rise" style="--d:0">คำสรรพนาม · <span class="k">บุรุษที่ ๒</span> และ <span class="k">บุรุษที่ ๓</span></h2>
+<p class="lead rise" style="--d:1">บุรุษที่ ๒ · ผู้พูดคือพระบรมวงศานุวงศ์และบุคคลทั่วไป</p>
+<div class="sg5"><div class="sgr" data-b="1"><span class="seg" style="--d:0">ใต้</span><span class="seg" style="--d:1">ฝ่า</span><span class="seg" style="--d:2">ละออง</span><span class="seg" style="--d:3">ธุลี</span><span class="seg" style="--d:4">พระบาท</span><span class="sgw">พระมหากษัตริย์ · สมเด็จพระบรมราชชนนีพันปีหลวง · สมเด็จพระบรมราชินี</span></div><div class="sgr" data-b="2"><span class="seg" style="--d:0">ใต้</span><span class="seg" style="--d:1">ฝ่า</span><span class="seg" style="--d:2">ละออง</span><span class="seg gone" style="--d:3">ธุลี</span><span class="seg" style="--d:4">พระบาท</span><span class="sgw">สมเด็จพระกนิษฐาธิราชเจ้า กรมสมเด็จพระเทพรัตนราชสุดา ฯ สยามบรมราชกุมารี</span></div><div class="sgr" data-b="3"><span class="seg" style="--d:0">ใต้</span><span class="seg" style="--d:1">ฝ่า</span><span class="seg gone" style="--d:2">ละออง</span><span class="seg gone" style="--d:3">ธุลี</span><span class="seg" style="--d:4">พระบาท</span><span class="sgw">พระบรมวงศ์ชั้นสมเด็จเจ้าฟ้าและพระองค์เจ้า</span></div><div class="sgr" data-b="4"><span class="seg gone" style="--d:0">ใต้</span><span class="seg" style="--d:1">ฝ่า</span><span class="seg gone" style="--d:2">ละออง</span><span class="seg gone" style="--d:3">ธุลี</span><span class="seg" style="--d:4">พระบาท</span><span class="sgw">พระอนุวงศ์ชั้นพระเจ้าวรวงศ์เธอ พระองค์เจ้า และพระวรวงศ์เธอ พระองค์เจ้า · หม่อมเจ้า</span></div></div>
+<p class="tipline" data-b="4">สังเกต: ยิ่งผู้ฟังมีฐานะสูง คำสรรพนามยิ่งยาวขึ้น</p>
+<div class="p3" data-b="5"><div><h4>บุรุษที่ ๓</h4><b>พระองค์</b></div><p>ใช้แทน พระมหากษัตริย์ลงมาถึงพระองค์เจ้า</p></div>
+</section>
+<section class="slide s-verb1" data-title="๔.๑.๓ คำกริยา · คำเฉพาะ">
+<h2 class="h rise" style="--d:0"><span class="no">๔.๑.๓</span>คำกริยา</h2>
+<p class="lead rise" style="--d:1">คำกริยาสำหรับพระมหากษัตริย์และพระบรมวงศานุวงศ์มักใช้คำเดียวกันหรือคล้ายคลึงกัน<br><b class="k">๔.๑.๓.๑</b> คำเฉพาะที่ต่างจากคำกริยาสามัญ</p>
+<div class="vt"><div class="vk" data-b="1" data-fx="pop"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M11 3.5C6.5 3.5 3 7 3 12C3 17 7 21 12 21C15.5 21 18.5 19 20 16C14 17 9 12.5 9 7.5Q9 5 11 3.5Z" fill="#E2C98F" stroke="currentColor"/><path d="M15 9H18L15 12.5H18" fill="none" stroke="currentColor"/><path d="M18.5 2.5H21.5L18.5 6H21.5" fill="none" stroke="currentColor"/></g></svg><b>บรรทม</b><span>คำกริยาสามัญ</span><i>นอน</i></div><div class="vk" data-b="2" data-fx="pop"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M2.5 12c2.2-4.4 5.6-6.5 9.5-6.5s7.3 2.1 9.5 6.5c-2.2 4.4-5.6 6.5-9.5 6.5S4.7 16.4 2.5 12z" fill="#E2C98F" stroke="currentColor"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor"/></g></svg><b>ทอดพระเนตร</b><span>คำกริยาสามัญ</span><i>ดู · มอง</i></div><div class="vk" data-b="3" data-fx="pop"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M3 12h18Q19.5 20 12 20T3 12z" fill="#E2C98F" stroke="currentColor"/><path d="M4 12Q6 7.5 10 8Q14 5.5 17 9Q19.5 9 20 12" fill="none" stroke="currentColor"/><path d="M9 4Q11 3 12 4.5Q11 6 9 4z" fill="none" stroke="currentColor"/><path d="M13.5 10l2-.5" fill="none" stroke="currentColor"/><path d="M9 21.5h6" fill="none" stroke="currentColor"/></g></svg><b>เสวย</b><span>คำกริยาสามัญ</span><i>กิน</i></div><div class="vk" data-b="4" data-fx="pop"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M7 11V5.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2V11M5 19v2M19 19v2" fill="none" stroke="currentColor"/><rect x="3" y="11" width="4" height="8" rx="1.2" fill="none" stroke="currentColor"/><rect x="17" y="11" width="4" height="8" rx="1.2" fill="none" stroke="currentColor"/><rect x="7" y="15" width="10" height="4" rx="1" fill="#E2C98F" stroke="currentColor"/></g></svg><b>ประทับ</b><span>คำกริยาสามัญ</span><i>อยู่ · อยู่กับที่</i></div><div class="vk" data-b="5" data-fx="pop"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4.5 3.5v-3.5H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="#E2C98F" stroke="currentColor"/><path d="M8.5 11h.01" fill="none" stroke="currentColor"/><path d="M12 11h.01" fill="none" stroke="currentColor"/><path d="M15.5 11h.01" fill="none" stroke="currentColor"/></g></svg><b>ตรัส</b><span>คำกริยาสามัญ</span><i>พูด</i></div></div>
+</section>
+<section class="slide s-song" data-title="หลักการใช้ ทรง และ เสด็จ">
+<h2 class="h rise" style="--d:0">สร้างคำกริยาราชาศัพท์ด้วย <span class="k">ทรง</span> และ <span class="k">เสด็จ</span></h2>
+<div class="rl">
+  <div class="ru" data-b="1"><div><span class="no-tag">๔.๑.๓.๒</span><div class="fm"><b>ทรง</b><i>+</i><span>กริยาสามัญ</span></div></div><div class="vx"><span class="bok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><p>ทรงฟัง · ทรงยินดี · ทรงศึกษา · ทรงยืน</p></div></div></div>
+  <div class="ru" data-b="2"><div><span class="no-tag">๔.๑.๓.๒</span><div class="fm"><b>ทรง</b><i>+</i><span>กริยาราชาศัพท์</span></div></div><div class="vx"><span class="bno"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span><div><p><s>ทรงเสวย</s> · <s>ทรงโปรด</s> · <s>ทรงประทับ</s></p><em>ยกเว้นคำว่า <b>ทรงผนวช</b> สามารถใช้ได้</em></div></div></div>
+  <div class="ru" data-b="3"><div><span class="no-tag">๔.๑.๓.๓</span><div class="fm"><b>ทรง</b><i>+</i><span>นามราชาศัพท์</span></div></div><div class="vx"><span class="bok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><p>ทรงพระอักษร · ทรงพระดำริ · ทรงพระประชวร</p><em>ทรงพระประชวร ใช้สำหรับพระมหากษัตริย์ ส่วนพระบรมวงศานุวงศ์ใช้คำว่า <b>ประชวร</b></em></div></div></div>
+  <div class="ru" data-b="4"><div><span class="no-tag">๔.๑.๓.๔</span><div class="fm"><b>เสด็จ</b><i>+</i><span>กริยาสามัญ หรือ<br>กริยาราชาศัพท์บางคำ</span></div></div><div class="vx"><span class="bok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><p>เสด็จ<u>ไป</u> · เสด็จ<u>มา</u> · เสด็จ<u>กลับ</u> · เสด็จ<u>ขึ้น</u> · เสด็จ<u>ลง</u> · เสด็จ<u>ประพาส</u></p><em>ความหมายสำคัญของคำจะอยู่ที่กริยาข้างหลัง</em></div></div></div>
+</div>
+</section>
+<section class="slide s-tip" data-title="มุมเสริมเติมความรู้ · ทรงมี ทรงเป็น">
+<h2 class="h rise" style="--d:0">มุมเสริมเติมความรู้ · คำว่า <span class="k">ทรงมี</span> <span class="k">ทรงเป็น</span></h2>
+<div class="tip rise" style="--d:1"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M9.5 16.5c0-1.4-.6-2.3-1.2-3.2A5 5 0 1 1 15.7 13.3c-.6.9-1.2 1.8-1.2 3.2z" fill="#E2C98F" stroke="currentColor"/><path d="M9.6 19.3h4.8" stroke="currentColor" fill="none"/><path d="M10.6 21.8h2.8" stroke="currentColor" fill="none"/><path d="M3.4 10h1.2M19.4 10h1.2M5.3 4.1l.9.9M18.7 4.1l-.9.9" fill="none" stroke="currentColor"/></g></svg><p>คำว่า <b class="k">ทรง</b> จะใช้นำหน้ากริยาสามัญ <b>มี</b> หรือ <b>เป็น</b> ที่มี<b class="kr">นามราชาศัพท์</b>ต่อท้ายไม่ได้</p></div>
+<div class="fixes"><div class="fixr" data-b="1"><span class="bad">ทรงมีพระราชดำริ</span><span class="ar">→</span><span class="good">มีพระราชดำริ</span></div><div class="fixr" data-b="2"><span class="bad">ทรงมีพระบรมราชโองการ</span><span class="ar">→</span><span class="good">มีพระบรมราชโองการ</span></div><div class="fixr" data-b="3"><span class="bad">ทรงเป็นพระราชโอรส</span><span class="ar">→</span><span class="good">เป็นพระราชโอรส</span></div><div class="fixr" data-b="4"><span class="bad">ทรงเป็นพระอาจารย์</span><span class="ar">→</span><span class="good">เป็นพระอาจารย์</span></div></div>
+<div class="okc" data-b="5"><span class="bok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>ใช้ <b>ทรงมี</b> หรือ <b>ทรงเป็น</b> ได้ เมื่อประกอบกับ<b>คำนามสามัญ</b> เช่น <b>ทรงเป็นครู</b> · <b>ทรงมีทุกข์</b></span></div>
+</section>
+<section class="slide s-mx" data-title="๔.๑.๓.๕ คำกริยาตามชั้นของบุคคล">
+<h2 class="h rise" style="--d:0"><span class="no">๔.๑.๓.๕</span>คำกริยาราชาศัพท์ที่ใช้ตามชั้นของบุคคล</h2><div class="mx" style="--n:5;--rh:72px;--pf:23px;--lc:300px"><div class="mxl" style="grid-row:2;--i:0;--c:#8C6522;--t:#FBF4E4"><span>๑</span><div>พระมหากษัตริย์</div></div><div class="mxr" style="grid-row:2"></div><div class="mxl" style="grid-row:3;--i:1;--c:#9F7731;--t:#FBF4E4"><span>๒</span><div>สมเด็จพระบรมราชชนนี<br>พันปีหลวง</div></div><div class="mxr" style="grid-row:3"></div><div class="mxl" style="grid-row:4;--i:2;--c:#B28B46;--t:#FFF8EA"><span>๓</span><div>สมเด็จพระบรมราชินี</div></div><div class="mxr" style="grid-row:4"></div><div class="mxl" style="grid-row:5;--i:3;--c:#C2A060;--t:#2C2521"><span>๔</span><div>สมเด็จพระกนิษฐาธิราชเจ้า&nbsp;ฯ</div></div><div class="mxr" style="grid-row:5"></div><div class="mxl" style="grid-row:6;--i:4;--c:#D3B67E;--t:#2C2521"><span>๕</span><div>สมเด็จเจ้าฟ้า</div></div><div class="mxr" style="grid-row:6"></div><div class="mxl" style="grid-row:7;--i:5;--c:#E2CB9C;--t:#2C2521"><span>๖</span><div>พระองค์เจ้า</div></div><div class="mxr" style="grid-row:7"></div><div class="mxl" style="grid-row:8;--i:6;--c:#EEDDB4;--t:#2C2521"><span>๗</span><div>หม่อมเจ้า</div></div><div class="mxr" style="grid-row:8"></div><div class="mxh" style="grid-column:2" data-b="1" data-fx="down">เกิด</div><div class="mxp hi" style="grid-column:2;grid-row:2/6;--d:1" data-b="1" data-fx="pop">ทรงพระราชสมภพ<br>เสด็จพระราชสมภพ</div><div class="mxp" style="grid-column:2;grid-row:6/9;--d:5" data-b="1" data-fx="pop">ประสูติ</div><div class="mxh" style="grid-column:3" data-b="2" data-fx="down">ตาย</div><div class="mxp hi" style="grid-column:3;grid-row:2/6;--d:1" data-b="2" data-fx="pop">เสด็จสวรรคต<br>สวรรคต</div><div class="mxp" style="grid-column:3;grid-row:6/8;--d:5" data-b="2" data-fx="pop">สิ้นพระชนม์</div><div class="mxp" style="grid-column:3;grid-row:8/9;--d:7" data-b="2" data-fx="pop">ถึงชีพิตักษัย<br>สิ้นชีพิตักษัย</div><div class="mxh" style="grid-column:4" data-b="3" data-fx="down">สั่ง</div><div class="mxp hi" style="grid-column:4;grid-row:2/3;--d:1" data-b="3" data-fx="pop">มีพระบรมราชโองการ</div><div class="mxp" style="grid-column:4;grid-row:3/5;--d:2" data-b="3" data-fx="pop">มีพระราชเสาวนีย์</div><div class="mxp" style="grid-column:4;grid-row:5/6;--d:4" data-b="3" data-fx="pop">มีพระราชบัญชา</div><div class="mxp" style="grid-column:4;grid-row:6/8;--d:5" data-b="3" data-fx="pop">มีพระดำรัสสั่ง</div><div class="mxp" style="grid-column:4;grid-row:8/9;--d:7" data-b="3" data-fx="pop">รับสั่ง</div><div class="mxh" style="grid-column:5" data-b="4" data-fx="down">ไป</div><div class="mxp hi" style="grid-column:5;grid-row:2/6;--d:1" data-b="4" data-fx="pop">เสด็จพระราชดำเนิน</div><div class="mxp" style="grid-column:5;grid-row:6/9;--d:5" data-b="4" data-fx="pop">เสด็จไป</div><div class="mxh" style="grid-column:6" data-b="5" data-fx="down">ให้</div><div class="mxp hi" style="grid-column:6;grid-row:2/7;--d:1" data-b="5" data-fx="pop">พระราชทาน</div><div class="mxp" style="grid-column:6;grid-row:7/9;--d:6" data-b="5" data-fx="pop">ประทาน</div></div>
+<div class="vnote" data-b="6"><p><b>สมเด็จพระสังฆราช</b> · ตาย ใช้ สิ้นพระชนม์ · สั่ง ใช้ มีพระบัญชา</p><p><b>สมเด็จพระบรมโอรสาธิราช สยามมกุฎราชกุมาร</b> · สั่ง ใช้ มีพระราชบัณฑูร (ในรัชกาลปัจจุบันยังมิได้สถาปนาพระราชอิสริยยศนี้)</p></div>
+</section>
+<section class="slide s-monk" data-title="๔.๒ คำสำหรับพระสงฆ์ · คำนาม" data-sec="๔.๒ พระสงฆ์" data-tr="wipe">
+<div class="fhead"><div class="mhead"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M8.41 7.5H7L6.1 6.24L12 2.5L17.9 6.24L17 7.5H15.59" fill="none" stroke="currentColor"/><path d="M12 2.5V1.85Q12 1.25 12.8 1.15" fill="none" stroke="currentColor"/><path d="M4.56 12.5H3.5L2.4 10.96L12 6.5L21.6 10.96L20.5 12.5H19.44" fill="none" stroke="currentColor"/><path d="M6.1 12.5H17.9C18.23 12.5 18.5 12.77 18.5 13.1V19.9C18.5 20.23 18.23 20.5 17.9 20.5H13.75V16.75C13.75 15.58 13.17 15 12 15C10.83 15 10.25 15.58 10.25 16.75V20.5H6.1C5.77 20.5 5.5 20.23 5.5 19.9V13.1C5.5 12.77 5.77 12.5 6.1 12.5Z" fill="#E7B984"/><path d="M6.1 12.5H17.9C18.23 12.5 18.5 12.77 18.5 13.1V19.9C18.5 20.23 18.23 20.5 17.9 20.5H6.1C5.77 20.5 5.5 20.23 5.5 19.9V13.1C5.5 12.77 5.77 12.5 6.1 12.5Z" fill="none" stroke="currentColor"/><path d="M10.25 20.5V16.75Q10.25 15 12 15Q13.75 15 13.75 16.75V20.5Z" fill="none" stroke="currentColor"/><path d="M2.5 20.75H21.5" fill="none" stroke="currentColor"/></g></svg><h2 class="h rise" style="--d:0"><span class="no">๔.๒</span>การใช้คำศัพท์สำหรับพระสงฆ์ · <span class="ks">คำนาม</span></h2></div><button class="allbtn" type="button" data-all>เฉลยทั้งหมด</button></div>
+<p class="lead rise" style="--d:1">พระสงฆ์เป็นบุคคลที่ได้รับการยกย่องจากบุคคลทั่วไป การใช้ถ้อยคำกับพระสงฆ์จึงกำหนดขึ้นใช้เฉพาะ เพื่อแสดงถึงความเคารพและยกย่อง</p>
+<div class="fgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="flip mk" type="button" data-b="1" aria-label="ปัจจัย"><span class="fi"><span class="fa"><b>ปัจจัย</b></span><span class="fb"><small>ปัจจัย</small><b>เงิน</b></span></span></button><button class="flip mk" type="button" data-b="2" aria-label="ลิขิต"><span class="fi"><span class="fa"><b>ลิขิต</b></span><span class="fb"><small>ลิขิต</small><b>จดหมาย</b></span></span></button><button class="flip mk" type="button" data-b="3" aria-label="ฉายา"><span class="fi"><span class="fa"><b>ฉายา</b></span><span class="fb"><small>ฉายา</small><b>ชื่อที่พระอุปัชฌาย์ตั้งให้เป็นภาษาบาลี</b></span></span></button><button class="flip mk" type="button" data-b="4" aria-label="อาสนะ"><span class="fi"><span class="fa"><b>อาสนะ</b></span><span class="fb"><small>อาสนะ</small><b>ที่นั่ง เครื่องปูรองนั่ง</b></span></span></button><button class="flip mk" type="button" data-b="5" aria-label="เสนาสนะ"><span class="fi"><span class="fa"><b>เสนาสนะ</b></span><span class="fb"><small>เสนาสนะ</small><b>ที่นั่ง ที่นอน ที่อยู่</b></span></span></button><button class="flip mk" type="button" data-b="6" aria-label="ธรรมาสน์"><span class="fi"><span class="fa"><b>ธรรมาสน์</b></span><span class="fb"><small>ธรรมาสน์</small><b>ที่สำหรับนั่งแสดงธรรม</b></span></span></button><button class="flip mk" type="button" data-b="7" aria-label="กุฏิ"><span class="fi"><span class="fa"><b>กุฏิ</b></span><span class="fb"><small>กุฏิ</small><b>ที่อยู่อาศัย</b></span></span></button><button class="flip mk" type="button" data-b="8" aria-label="อาบัติ"><span class="fi"><span class="fa"><b>อาบัติ</b></span><span class="fb"><small>อาบัติ</small><b>โทษที่เกิดจากการละเมิดสิกขาบท</b></span></span></button><button class="flip mk" type="button" data-b="9" aria-label="ภัตตาหาร · จังหัน"><span class="fi"><span class="fa"><b>ภัตตาหาร · จังหัน</b></span><span class="fb"><small>ภัตตาหาร · จังหัน</small><b>อาหาร</b></span></span></button></div>
+</section>
+<section class="slide s-monk" data-title="๔.๒ คำสำหรับพระสงฆ์ · คำกริยา">
+<div class="fhead"><div class="mhead"><svg class="isg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1"><path d="M8.41 7.5H7L6.1 6.24L12 2.5L17.9 6.24L17 7.5H15.59" fill="none" stroke="currentColor"/><path d="M12 2.5V1.85Q12 1.25 12.8 1.15" fill="none" stroke="currentColor"/><path d="M4.56 12.5H3.5L2.4 10.96L12 6.5L21.6 10.96L20.5 12.5H19.44" fill="none" stroke="currentColor"/><path d="M6.1 12.5H17.9C18.23 12.5 18.5 12.77 18.5 13.1V19.9C18.5 20.23 18.23 20.5 17.9 20.5H13.75V16.75C13.75 15.58 13.17 15 12 15C10.83 15 10.25 15.58 10.25 16.75V20.5H6.1C5.77 20.5 5.5 20.23 5.5 19.9V13.1C5.5 12.77 5.77 12.5 6.1 12.5Z" fill="#E7B984"/><path d="M6.1 12.5H17.9C18.23 12.5 18.5 12.77 18.5 13.1V19.9C18.5 20.23 18.23 20.5 17.9 20.5H6.1C5.77 20.5 5.5 20.23 5.5 19.9V13.1C5.5 12.77 5.77 12.5 6.1 12.5Z" fill="none" stroke="currentColor"/><path d="M10.25 20.5V16.75Q10.25 15 12 15Q13.75 15 13.75 16.75V20.5Z" fill="none" stroke="currentColor"/><path d="M2.5 20.75H21.5" fill="none" stroke="currentColor"/></g></svg><h2 class="h rise" style="--d:0"><span class="no">๔.๒</span>การใช้คำศัพท์สำหรับพระสงฆ์ · <span class="ks">คำกริยา</span></h2></div><button class="allbtn" type="button" data-all>เฉลยทั้งหมด</button></div>
+<p class="hint rise" style="--d:1">กดทีละครั้ง หรือแตะการ์ด เพื่อดูความหมาย</p>
+<div class="fgrid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px"><button class="flip mk tall" type="button" data-b="1" aria-label="นมัสการ"><span class="fi"><span class="fa"><b>นมัสการ</b></span><span class="fb"><small>นมัสการ</small><b>กราบ ไหว้</b></span></span></button><button class="flip mk tall" type="button" data-b="2" aria-label="ฉัน"><span class="fi"><span class="fa"><b>ฉัน</b></span><span class="fb"><small>ฉัน</small><b>กิน</b></span></span></button><button class="flip mk tall" type="button" data-b="3" aria-label="ปลงผม"><span class="fi"><span class="fa"><b>ปลงผม</b></span><span class="fb"><small>ปลงผม</small><b>โกนผม</b></span></span></button><button class="flip mk tall" type="button" data-b="4" aria-label="ขอนิสัย"><span class="fi"><span class="fa"><b>ขอนิสัย</b></span><span class="fb"><small>ขอนิสัย</small><b>ขอฝากตัวเป็นศิษย์พระอุปัชฌาย์</b></span></span></button><button class="flip mk tall" type="button" data-b="5" aria-label="นิมนต์"><span class="fi"><span class="fa"><b>นิมนต์</b></span><span class="fb"><small>นิมนต์</small><b>เชิญ</b></span></span></button><button class="flip mk tall" type="button" data-b="6" aria-label="อาพาธ"><span class="fi"><span class="fa"><b>อาพาธ</b></span><span class="fb"><small>อาพาธ</small><b>เจ็บป่วย</b></span></span></button><button class="flip mk tall" type="button" data-b="7" aria-label="จำวัด"><span class="fi"><span class="fa"><b>จำวัด</b></span><span class="fb"><small>จำวัด</small><b>นอน นอนหลับ</b></span></span></button><button class="flip mk tall" type="button" data-b="8" aria-label="มรณภาพ"><span class="fi"><span class="fa"><b>มรณภาพ</b></span><span class="fb"><small>มรณภาพ</small><b>ตาย</b></span></span></button></div>
+</section>
+<section class="slide s-pol1" data-title="๔.๓ คำสุภาพ · ลำดับชั้น" data-sec="๔.๓ คำสุภาพ" data-tr="wipe">
+<h2 class="h rise" style="--d:0"><span class="no">๔.๓</span><span class="kg">คำสุภาพ</span></h2>
+<p class="pdef rise" style="--d:1"><b>คำสุภาพ</b> หมายถึง คำที่ไม่หยาบกระด้าง เหมาะสม ใช้กับบุคคลทั่วไปหรือตามฐานะของบุคคล · บางคำมีลำดับชั้นในการใช้ให้เหมาะสมกับฐานะของบุคคล</p>
+<div class="pl2" data-b="1"><h4>ตาย</h4><div class="pls">
+  <div class="pst" style="--i:0"><b>ถึงแก่อสัญกรรม</b><p>ผู้ได้รับพระราชทานเครื่องราชอิสริยาภรณ์ชั้นปฐมจุลจอมเกล้า ทั้งฝ่ายหน้า (ชาย) และฝ่ายใน (หญิง) และผู้ที่ดำรงตำแหน่ง ประธานองคมนตรี องคมนตรี รัฐบุรุษ นายกรัฐมนตรี รัฐมนตรี ประธานรัฐสภา ประธานวุฒิสภา ประธานสภาผู้แทนราษฎร ประธานศาลฎีกา และประธานองค์กรอิสระที่กำหนดไว้ในรัฐธรรมนูญ (หากเสียชีวิตขณะดำรงตำแหน่งให้ใช้คำว่า ถึงแก่อสัญกรรม)</p></div>
+  <div class="pst" style="--i:1"><b>ถึงแก่อนิจกรรม</b><p>ผู้ได้รับพระราชทานเครื่องราชอิสริยาภรณ์ชั้นประถมาภรณ์มงกุฎไทยขึ้นไป ชั้นปฐมดิเรกคุณาภรณ์ ชั้นทุติยจุลจอมเกล้า</p></div>
+  <div class="pst" style="--i:2"><b>ถึงแก่กรรม</b><p>บุคคลทั่วไป</p></div>
+</div></div>
+<div class="pl2" data-b="2"><h4>บอก</h4><div class="pls">
+  <div class="pst" style="--i:0"><b>กราบเรียน</b><p>ประธานองคมนตรี องคมนตรี รัฐบุรุษ นายกรัฐมนตรี รัฐมนตรี ประธานรัฐสภา ประธานวุฒิสภา ประธานสภาผู้แทนราษฎร ประธานศาลฎีกา และประธานองค์กรอิสระที่กำหนดไว้ในรัฐธรรมนูญ (ในขณะดำรงตำแหน่ง)</p></div>
+  <div class="pst" style="--i:1"><b>เรียน</b><p>ข้าราชการและบุคคลทั่วไป</p></div>
+</div></div>
+</section>
+<section class="slide s-pol2" data-title="คำสุภาพสำหรับบุคคลทั่วไป">
+<div class="fhead"><h2 class="h rise" style="--d:0"><span class="kg">คำสุภาพ</span>สำหรับบุคคลทั่วไปที่ควรศึกษา</h2><button class="allbtn" type="button" data-all>เฉลยทั้งหมด</button></div>
+<p class="hint rise" style="--d:1">ทายก่อน แล้วกดเพื่อดูความหมาย</p>
+<div class="fgrid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px;margin-top:16px"><button class="flip mk pk" type="button" data-b="1" aria-label="รับประทาน"><span class="fi"><span class="fa"><b>รับประทาน</b></span><span class="fb pb"><img src="img-w-eat.jpg" alt=""><span class="lab"><small>รับประทาน</small><b>กิน</b></span></span></span></button><button class="flip mk pk" type="button" data-b="2" aria-label="กระบือ"><span class="fi"><span class="fa"><b>กระบือ</b></span><span class="fb pb"><img src="img-w-buffalo.jpg" alt=""><span class="lab"><small>กระบือ</small><b>ควาย</b></span></span></span></button><button class="flip mk pk" type="button" data-b="3" aria-label="โค"><span class="fi"><span class="fa"><b>โค</b></span><span class="fb pb"><img src="img-w-cow.jpg" alt=""><span class="lab"><small>โค</small><b>วัว</b></span></span></span></button><button class="flip mk pk" type="button" data-b="4" aria-label="ปลาใบไม้"><span class="fi"><span class="fa"><b>ปลาใบไม้</b></span><span class="fb pb"><img src="img-w-gourami.jpg" alt=""><span class="lab"><small>ปลาใบไม้</small><b>ปลาสลิด</b></span></span></span></button><button class="flip mk pk" type="button" data-b="5" aria-label="ปลายาว"><span class="fi"><span class="fa"><b>ปลายาว</b></span><span class="fb pb"><img src="img-w-eel.jpg" alt=""><span class="lab"><small>ปลายาว</small><b>ปลาไหล</b></span></span></span></button><button class="flip mk pk" type="button" data-b="6" aria-label="ปลามัจฉะ"><span class="fi"><span class="fa"><b>ปลามัจฉะ</b></span><span class="fb pb"><img src="img-w-plara.jpg" alt=""><span class="lab"><small>ปลามัจฉะ</small><b>ปลาร้า</b></span></span></span></button><button class="flip mk pk" type="button" data-b="7" aria-label="ปลีกล้วย"><span class="fi"><span class="fa"><b>ปลีกล้วย</b></span><span class="fb pb"><img src="img-w-banana.jpg" alt=""><span class="lab"><small>ปลีกล้วย</small><b>หัวปลี</b></span></span></span></button><button class="flip mk pk" type="button" data-b="8" aria-label="ผลอุลิด"><span class="fi"><span class="fa"><b>ผลอุลิด</b></span><span class="fb pb"><img src="img-w-watermelon.jpg" alt=""><span class="lab"><small>ผลอุลิด</small><b>ลูกแตงโม</b></span></span></span></button><button class="flip mk pk" type="button" data-b="9" aria-label="ผักรู้นอน"><span class="fi"><span class="fa"><b>ผักรู้นอน</b></span><span class="fb pb"><img src="img-w-mimosa.jpg" alt=""><span class="lab"><small>ผักรู้นอน</small><b>ผักกระเฉด</b></span></span></span></button><button class="flip mk pk" type="button" data-b="10" aria-label="ฟักเหลือง"><span class="fi"><span class="fa"><b>ฟักเหลือง</b></span><span class="fb pb"><img src="img-w-pumpkin.jpg" alt=""><span class="lab"><small>ฟักเหลือง</small><b>ฟักทอง</b></span></span></span></button><button class="flip mk pk" type="button" data-b="11" aria-label="มุสิกะ"><span class="fi"><span class="fa"><b>มุสิกะ</b></span><span class="fb pb"><img src="img-w-rat.jpg" alt=""><span class="lab"><small>มุสิกะ</small><b>หนู (สัตว์)</b></span></span></span></button><button class="flip mk pk" type="button" data-b="12" aria-label="มูลดิน"><span class="fi"><span class="fa"><b>มูลดิน</b></span><span class="fb pb"><img src="img-w-casts.jpg" alt=""><span class="lab"><small>มูลดิน</small><b>ขี้ดิน</b></span></span></span></button><button class="flip mk pk" type="button" data-b="13" aria-label="เยื่อเคย"><span class="fi"><span class="fa"><b>เยื่อเคย</b></span><span class="fb pb"><img src="img-w-kapi.jpg" alt=""><span class="lab"><small>เยื่อเคย</small><b>กะปิ</b></span></span></span></button><button class="flip mk pk" type="button" data-b="14" aria-label="ศิลา"><span class="fi"><span class="fa"><b>ศิลา</b></span><span class="fb pb"><img src="img-w-rock.jpg" alt=""><span class="lab"><small>ศิลา</small><b>หิน</b></span></span></span></button><button class="flip mk pk" type="button" data-b="15" aria-label="สุนัข"><span class="fi"><span class="fa"><b>สุนัข</b></span><span class="fb pb"><img src="img-w-dog.jpg" alt=""><span class="lab"><small>สุนัข</small><b>หมา</b></span></span></span></button><button class="flip mk pk" type="button" data-b="16" aria-label="สุกร"><span class="fi"><span class="fa"><b>สุกร</b></span><span class="fb pb"><img src="img-w-pig.jpg" alt=""><span class="lab"><small>สุกร</small><b>หมู</b></span></span></span></button></div><p class="phc">ภาพถ่ายจาก Wikimedia Commons · ดูเครดิตภาพในสารบัญ</p>
+</section>
+<section class="slide s-quiz" data-title="ทบทวน · เลือกคำให้ถูก" data-sec="ทบทวนและสรุป" data-tr="wipe">
+<h2 class="h rise" style="--d:0">ทบทวน · <span class="k">เลือกคำให้ถูก</span></h2><p class="hint rise" style="--d:1">ให้นักเรียนตอบก่อน แล้วกดเพื่อเฉลยทีละข้อ</p><div class="qz"><div class="qc keep" data-b="1"><span>๑</span><div><p>พระมหากษัตริย์ ______ ไปทรงเปิดงาน</p><div class="qo"><span class="w">เสด็จไป</span><span class="c">เสด็จพระราชดำเนิน</span></div><small>“ไป” ของพระมหากษัตริย์ ใช้ เสด็จพระราชดำเนิน</small></div></div><div class="qc keep" data-b="2"><span>๒</span><div><p>พระสงฆ์ ______ ภัตตาหารเพล</p><div class="qo"><span class="c">ฉัน</span><span class="w">เสวย</span></div><small>“กิน” ของพระสงฆ์ ใช้ ฉัน</small></div></div><div class="qc keep" data-b="3"><span>๓</span><div><p>ข้อใดใช้ถูกต้อง</p><div class="qo"><span class="w">ทรงเสวย</span><span class="c">เสวย</span></div><small>ทรง นำหน้ากริยาราชาศัพท์ไม่ได้</small></div></div><div class="qc keep" data-b="4"><span>๔</span><div><p>ข้อใดใช้ถูกต้อง</p><div class="qo"><span class="c">มีพระราชดำริ</span><span class="w">ทรงมีพระราชดำริ</span></div><small>ทรงมี + นามราชาศัพท์ ใช้ไม่ได้</small></div></div><div class="qc keep" data-b="5"><span>๕</span><div><p>หม่อมเจ้า “ตาย” ใช้คำว่า</p><div class="qo"><span class="w">สิ้นพระชนม์</span><span class="c">สิ้นชีพิตักษัย</span></div><small>หม่อมเจ้า ใช้ ถึงชีพิตักษัย / สิ้นชีพิตักษัย</small></div></div><div class="qc keep" data-b="6"><span>๖</span><div><p>“จดหมาย” ของพระมหากษัตริย์ คือ</p><div class="qo"><span class="c">พระราชหัตถเลขา</span><span class="w">ลายพระหัตถ์</span></div><small>ลายพระหัตถ์ ใช้กับสมเด็จเจ้าฟ้าลงมาถึงพระองค์เจ้า</small></div></div><div class="qc keep" data-b="7"><span>๗</span><div><p>จดหมายถึงนายกรัฐมนตรี ขึ้นต้นว่า</p><div class="qo"><span class="w">เรียน</span><span class="c">กราบเรียน</span></div><small>กราบเรียน ใช้กับนายกรัฐมนตรีในขณะดำรงตำแหน่ง</small></div></div><div class="qc keep" data-b="8"><span>๘</span><div><p>“ผลอุลิด” หมายถึง</p><div class="qo"><span class="c">ลูกแตงโม</span><span class="w">ผักกระเฉด</span></div><small>ผักกระเฉด ใช้คำสุภาพว่า ผักรู้นอน</small></div></div></div>
+</section>
+<section class="slide s-sum" data-title="สรุป">
+<h2 class="h rise" style="--d:0">สรุป</h2>
+<div class="sm">
+  <div class="sc ry" data-b="1"><h4>คำราชาศัพท์</h4><p>ใช้กับพระมหากษัตริย์และพระบรมวงศานุวงศ์ ตามลำดับชั้น</p>
+    <p>คำนาม: ประกอบด้วย พระบรมราช · พระราช · พระ</p><p>คำกริยา: ทรง + กริยาสามัญ · ทรง + นามราชาศัพท์ · เสด็จ + กริยา</p>
+    <div class="ex"><span>พระราชดำริ</span><span>พระเนตร</span><span>เสวย</span><span>เสด็จพระราชดำเนิน</span></div></div>
+  <div class="sc sf" data-b="2"><h4>คำสำหรับพระสงฆ์</h4><p>กำหนดขึ้นใช้เฉพาะ เพื่อแสดงถึงความเคารพและยกย่อง</p>
+    <div class="ex"><span>ฉัน</span><span>จำวัด</span><span>อาพาธ</span><span>นิมนต์</span><span>มรณภาพ</span><span>กุฏิ</span><span>ภัตตาหาร</span></div></div>
+  <div class="sc sg" data-b="3"><h4>คำสุภาพ</h4><p>คำที่ไม่หยาบกระด้าง เหมาะสม ใช้กับบุคคลทั่วไป · บางคำมีลำดับชั้น</p>
+    <div class="ex"><span>ถึงแก่อสัญกรรม</span><span>ถึงแก่อนิจกรรม</span><span>ถึงแก่กรรม</span><span>กราบเรียน</span><span>เรียน</span><span>สุนัข</span><span>กระบือ</span></div></div>
+</div>
+<p class="bigline rise" style="--d:2">เลือกใช้ถ้อยคำให้<span>เหมาะสมกับฐานะของบุคคล</span></p>
+</section>
+<div class="foot" id="ftl">ราชาศัพท์และคำสุภาพ</div><div class="foot" id="pno">๑</div>
+</div>
+<nav id="ui" aria-label="ควบคุมสไลด์">
+<button id="bp" type="button" aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="cnt">๑ / ๑</span><span id="dots"></span>
+<button id="bn" type="button" aria-label="ถัดไป"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="bm" type="button" aria-label="สารบัญ"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+<button id="bf" type="button" aria-label="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+<div id="menu" role="dialog" aria-label="สารบัญ"><div class="pn">
+<div class="top"><h3>สารบัญ</h3><button class="x" id="bx" type="button" aria-label="ปิด">×</button></div>
+<p class="help"><b>คลิก / แตะ / → / Space</b> แสดงทีละส่วน · <b>←</b> ย้อนกลับ · <b>F</b> เต็มจอ · <b>M</b> สารบัญ · ปัดซ้าย-ขวาบนจอสัมผัส · รีโมตพรีเซนต์ (PageUp/PageDown) ใช้ได้</p>
+<ol></ol>
+<div class="cred"><p>เนื้อหาจากบทเรียนราชาศัพท์และคำสุภาพ (หนังสือเรียนภาษาไทย หน้า ๒๐๒-๒๒๐)</p><p>ภาพถ่ายจาก Wikimedia Commons</p><ul style="padding-left:18px;margin:4px 0 0"><li>สมุดไทย (สไลด์ ๒): <a href="https://commons.wikimedia.org/wiki/File:Samut_Khoi_2.jpg" target="_blank" rel="noopener">Samut Khoi 2.jpg</a> · ผู้สร้างสรรค์ผลงาน/ส่งข้อมูลเก็บในคลังข้อมูลเสรีวิกิมีเดียคอมมอนส์ - เทวประภาส มากคล้าย · CC BY 3.0</li><li>วัดพระศรีสรรเพชญ์ อยุธยา (สไลด์ ๕): <a href="https://commons.wikimedia.org/wiki/File:Templo_Phra_Si_Sanphet,_Ayutthaya,_Tailandia,_2013-08-23,_DD_16.jpg" target="_blank" rel="noopener">Templo Phra Si Sanphet, Ayutthaya, Tailandia, 2013-08-23, DD 16.jpg</a> · Diego Delso · CC BY-SA 3.0</li><li>พระราชวัง (สไลด์ ๑๑): <a href="https://commons.wikimedia.org/wiki/File:Phra_Thinang_Chakri_Maha_Prasat_(II)_BKK.jpg" target="_blank" rel="noopener">Phra Thinang Chakri Maha Prasat (II) BKK.jpg</a> · This Photo was taken by Supanut Arunoprayote. Feel free to use any of my images, but please mention me as the author and may send me a message. (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่งข้อความบอกกล่าวด้วย) Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract. · CC BY 4.0</li><li>เรือหลวง (สไลด์ ๑๑): <a href="https://commons.wikimedia.org/wiki/File:HTMS_Chakri_Naruebet_001.jpg" target="_blank" rel="noopener">HTMS Chakri Naruebet 001.jpg</a> · Pescov · CC BY-SA 4.0</li><li>ช้าง (สไลด์ ๑๑): <a href="https://commons.wikimedia.org/wiki/File:Asian_Elephant_(Elephas_maximus)_(7852943934).jpg" target="_blank" rel="noopener">Asian Elephant (Elephas maximus) (7852943934).jpg</a> · Bernard DUPONT from FRANCE · CC BY-SA 2.0</li><li>เตียงนอน (สไลด์ ๑๘): <a href="https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg" target="_blank" rel="noopener">Canopy bed of Amantaka Suite in Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg</a> · Basile Morin · CC BY-SA 4.0</li><li>หมอน (สไลด์ ๑๘): <a href="https://commons.wikimedia.org/wiki/File:HK_SW_Hollywood_Road_Police_HQ_Art_Demo_12-2009_bed_and_pillows_in_white.JPG" target="_blank" rel="noopener">HK SW Hollywood Road Police HQ Art Demo 12-2009 bed and pillows in white.JPG</a> · Lpinaye · CC BY-SA 3.0</li><li>เก้าอี้ (สไลด์ ๑๘): <a href="https://commons.wikimedia.org/wiki/File:Armchair_MET_DP171127.jpg" target="_blank" rel="noopener">Armchair MET DP171127.jpg</a> · Duncan Phyfe · CC0</li><li>แว่นตา (สไลด์ ๑๘): <a href="https://commons.wikimedia.org/wiki/File:2023_Okulary_korekcyjne.jpg" target="_blank" rel="noopener">2023 Okulary korekcyjne.jpg</a> · Jacek Halicki · CC BY-SA 4.0</li><li>ผ้าห่ม (สไลด์ ๑๘): <a href="https://commons.wikimedia.org/wiki/File:Blue,_pink,_white,_purple_crochet_blanket_2.jpg" target="_blank" rel="noopener">Blue, pink, white, purple crochet blanket 2.jpg</a> · 999real · CC0</li><li>ถุงเท้า (สไลด์ ๑๘): <a href="https://commons.wikimedia.org/wiki/File:Villased_sokid,_STM_1998.jpg" target="_blank" rel="noopener">Villased sokid, STM 1998.jpg</a> · Venemaa; Petseri rajoon, Põrste küla; valmistaja: Helü, Linda; fotograaf: Tuul, Toomas · CC0</li><li>แหวน (สไลด์ ๑๘): <a href="https://commons.wikimedia.org/wiki/File:Gold_ring_with_carnelian_ring_stone_MET_DP135918.jpg" target="_blank" rel="noopener">Gold ring with carnelian ring stone MET DP135918.jpg</a> · ไม่ระบุ · CC0</li><li>ต่างหู (สไลด์ ๑๘): <a href="https://commons.wikimedia.org/wiki/File:Earring_(jewelry).jpg" target="_blank" rel="noopener">Earring (jewelry).jpg</a> · David Ring · CC0</li><li>อาหาร (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:Chilli_beef_and_rice_at_Highgate_Cricket_Club,_Haringey,_angle_variant_1.jpg" target="_blank" rel="noopener">Chilli beef and rice at Highgate Cricket Club, Haringey, angle variant 1.jpg</a> · Acabashi · CC BY-SA 4.0</li><li>กระบือ (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:Water_Buffalo,_Phayao_Lake.jpg" target="_blank" rel="noopener">Water Buffalo, Phayao Lake.jpg</a> · Heiko S · CC BY 2.0</li><li>โค (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:Cattle_herder_in_Thailand_(8678646416).jpg" target="_blank" rel="noopener">Cattle herder in Thailand (8678646416).jpg</a> · Nik Cyclist from Bangkok, Thailand · CC BY 2.0</li><li>ปลาสลิด (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:Trichopodus_pectoralis_illustration.png" target="_blank" rel="noopener">Trichopodus pectoralis illustration.png</a> · The Great Mule of Eupatoria · CC BY-SA 4.0</li><li>ปลาไหล (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:Asian_swamp_eel_(Monopterus_albus)_at_a_restaurant_in_Mindanao,_Philippines_04.jpg" target="_blank" rel="noopener">Asian swamp eel (Monopterus albus) at a restaurant in Mindanao, Philippines 04.jpg</a> · Obsidian Soul · CC0</li><li>ปลาร้า (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:Fish_sauce-Vientiane.JPG" target="_blank" rel="noopener">Fish sauce-Vientiane.JPG</a> · Lord Mountbatten · CC BY-SA 3.0</li><li>หัวปลี (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:Banana_flower_edit2.jpg" target="_blank" rel="noopener">Banana flower edit2.jpg</a> · derivative work: jjron (talk) Banana_flower.jpg: Muhammad Mahdi Karim · CC BY-SA 2.5</li><li>แตงโม (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%A8%D8%B7%D9%8A%D8%AE_%D8%A7%D9%84%D8%A3%D8%AD%D9%85%D8%B1.JPG" target="_blank" rel="noopener">البطيخ الأحمر.JPG</a> · فارس البلغم · CC BY-SA 3.0</li><li>ผักกระเฉด (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:Neptunia_oleracea-IMG_1661.jpg" target="_blank" rel="noopener">Neptunia oleracea-IMG 1661.jpg</a> · C T Johansson · CC BY-SA 3.0</li><li>ฟักทอง (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:%D0%93%D0%B0%D1%80%D0%B1%D1%83%D0%B7_%D0%BC%D1%83%D1%81%D0%BA%D0%B0%D1%82%D0%BD%D0%B8%D0%B9_Cucurbita_moschata_-_%D1%80%D1%96%D0%B7%D0%BD%D0%BE%D0%BC%D0%B0%D0%BD%D1%96%D1%82%D1%82%D1%8F_%D0%BF%D0%BB%D0%BE%D0%B4%D1%83_%D0%B7%D0%B0_%D1%84%D0%BE%D1%80%D0%BC%D0%BE%D1%8E_%D1%82%D0%B0_%D0%BF%D0%BE%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B5%D1%8E.jpg" target="_blank" rel="noopener">Гарбуз мускатний Cucurbita moschata - різноманіття плоду за формою та поверхнею.jpg</a> · Zenon Sych · CC BY-SA 4.0</li><li>หนู (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:Brown_rat_(Rattus_norvegicus)_Drenthe_2.jpg" target="_blank" rel="noopener">Brown rat (Rattus norvegicus) Drenthe 2.jpg</a> · Charles J. Sharp · CC BY-SA 4.0</li><li>ขี้ดิน (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BF%D1%80%D0%BE%D0%BB%D1%96%D1%82%D0%B8.jpg" target="_blank" rel="noopener">Копроліти.jpg</a> · Serhey0211994 · CC BY-SA 4.0</li><li>กะปิ (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:HK_food_%E5%90%8C%E7%8F%8D_Tung_Chun_%E9%A6%99%E6%B8%AF%E8%A3%BD%E9%80%A0_made_in_Hong_Kong_%E5%92%B8%E8%9D%A6%E9%86%AC_Salted_Shrimp_Sauce_paste_December_2019_SS2.jpg" target="_blank" rel="noopener">HK food 同珍 Tung Chun 香港製造 made in Hong Kong 咸蝦醬 Salted Shrimp Sauce paste December 2019 SS2.jpg</a> · FVS Hamha Furu Vendetta · CC BY-SA 4.0</li><li>หิน (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:River_stones_with_clean_water.jpg" target="_blank" rel="noopener">River stones with clean water.jpg</a> · Joselodos · CC0</li><li>สุนัข (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:Thai_ridgeback_t444.jpg" target="_blank" rel="noopener">Thai ridgeback t444.jpg</a> · Pleple2000 · CC BY-SA 3.0</li><li>สุกร (สไลด์ ๒๘): <a href="https://commons.wikimedia.org/wiki/File:Cochon_domestique_(Sus_scrofa_domesticus)_(2).jpg" target="_blank" rel="noopener">Cochon domestique (Sus scrofa domesticus) (2).jpg</a> · Gzen92 · CC BY-SA 4.0</li></ul><p>ไอคอน: <a href="https://iconsaga.com" target="_blank" rel="noopener">Icons by IconSaga · iconsaga.com</a></p></div>
+</div></div>
+<div id="rot">หมุนจอเป็นแนวนอนเพื่อดูสไลด์ได้ชัดขึ้น<button type="button" aria-label="ปิด">×</button></div>
+<script>
+{
+const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const stage=$('#stage'), slides=$$('.slide'), N=slides.length;
+const TD='๐๑๒๓๔๕๖๗๘๙', th=n=>String(n).replace(/\d/g,d=>TD[d]);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TR=['cur','out','e-0','e-f','e-b','e-w','o-f','o-b','o-w'];
+let cur=-1, tmr=0;
+
+function fit(){
+  const s=Math.min(innerWidth/1600,innerHeight/900);
+  document.documentElement.style.setProperty('--s',s);
+  document.body.classList.toggle('portrait',innerHeight>innerWidth&&innerWidth<760);
+}
+addEventListener('resize',fit);fit();
+
+const builds=s=>$$('[data-b]',s);
+const groups=s=>[...new Set(builds(s).map(e=>+e.dataset.b))].sort((a,b)=>a-b);
+
+function show(i,dir,full){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur)return;
+  const a=slides[cur], b=slides[i], wipe=b.dataset.tr==='wipe'&&dir>0&&a;
+  b.classList.add('noanim');
+  builds(b).forEach(e=>e.classList.toggle('on',!!full));
+  void b.offsetWidth;
+  b.classList.remove('noanim');
+  clearTimeout(tmr);
+  slides.forEach(s=>{if(s!==a&&s!==b)s.classList.remove(...TR)});
+  if(a){a.classList.remove(...TR);a.classList.add('out',wipe?'o-w':dir>0?'o-f':'o-b');}
+  b.classList.remove(...TR);
+  b.classList.add('cur',!a?'e-0':wipe?'e-w':dir>0?'e-f':'e-b');
+  if(wipe&&!RM){const w=$('#sweep');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');}
+  tmr=setTimeout(()=>{slides.forEach(s=>{if(s!==b)s.classList.remove(...TR)});b.classList.remove('e-0','e-f','e-b','e-w');},RM?0:1000);
+  cur=i;ui();
+  try{history.replaceState(null,'','#slide-'+(i+1))}catch(e){}
+}
+function next(){
+  const p=builds(slides[cur]).filter(e=>!e.classList.contains('on'));
+  if(p.length){const m=Math.min(...p.map(e=>+e.dataset.b));p.forEach(e=>{if(+e.dataset.b===m)e.classList.add('on')});ui();return;}
+  if(cur<N-1)show(cur+1,1,false);
+}
+function prev(){
+  const o=builds(slides[cur]).filter(e=>e.classList.contains('on'));
+  if(o.length){const m=Math.max(...o.map(e=>+e.dataset.b));o.forEach(e=>{if(+e.dataset.b===m)e.classList.remove('on')});ui();return;}
+  if(cur>0)show(cur-1,-1,true);
+}
+function ui(){
+  const s=slides[cur], g=groups(s), bs=builds(s);
+  const done=g.filter(n=>bs.filter(e=>+e.dataset.b===n).every(e=>e.classList.contains('on'))).length;
+  $('#cnt').textContent=th(cur+1)+' / '+th(N);
+  $('#pno').textContent=th(cur+1);
+  $('#prog').style.width=((cur+1)/N*1556)+'px';
+  $('#dots').innerHTML=g.length>9?th(done)+'/'+th(g.length):g.map((n,k)=>'<i'+(k<done?' class="on"':'')+'></i>').join('');
+  $$('#menu li[data-k]').forEach(li=>li.classList.toggle('cur',+li.dataset.k===cur));
+}
+
+/* input */
+stage.addEventListener('click',e=>{if(e.target.closest('button,a,input,label'))return;next();});
+$$('.flip').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();c.classList.toggle('on');ui();}));
+$$('[data-all]').forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();const cards=$$('.flip',b.closest('.slide'));
+  const any=cards.some(c=>!c.classList.contains('on'));cards.forEach(c=>c.classList.toggle('on',any));ui();
+}));
+let sx=0,sy=0;
+stage.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+stage.addEventListener('touchend',e=>{
+  const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){e.preventDefault();dx<0?next():prev();}
+},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key;
+  if($('#menu').classList.contains('open')){if(k==='Escape'||k==='m'||k==='M')menu(false);return;}
+  if((k===' '||k==='Enter')&&e.target.closest&&e.target.closest('button'))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter','n','N'].includes(k)){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace','p','P'].includes(k)){e.preventDefault();prev();}
+  else if(k==='Home'){e.preventDefault();show(0,-1,false);}
+  else if(k==='End'){e.preventDefault();show(N-1,1,true);}
+  else if(k==='f'||k==='F'){fs();}
+  else if(k==='m'||k==='M'){menu(true);}
+});
+function fs(){
+  try{
+    const d=document,el=d.documentElement;
+    if(!(d.fullscreenElement||d.webkitFullscreenElement)){const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{});}
+    else{(d.exitFullscreen||d.webkitExitFullscreen).call(d);}
+  }catch(e){}
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>document.body.classList.toggle('fs',!!(document.fullscreenElement||document.webkitFullscreenElement))));
+let it=0;
+function wake(){document.body.classList.add('ui');clearTimeout(it);it=setTimeout(()=>document.body.classList.remove('ui'),2600);}
+addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});wake();
+
+/* menu */
+const ol=$('#menu ol');
+slides.forEach((s,k)=>{
+  if(s.dataset.sec){const h=document.createElement('li');h.className='sec';h.textContent=s.dataset.sec;ol.appendChild(h);}
+  const li=document.createElement('li');li.dataset.k=k;
+  const b=document.createElement('button');b.type='button';
+  const n=document.createElement('span');n.textContent=th(k+1);
+  const t=document.createElement('b');t.style.fontWeight='inherit';t.textContent=s.dataset.title||'';
+  b.append(n,t);b.addEventListener('click',()=>{menu(false);show(k,k>cur?1:-1,false);});
+  li.appendChild(b);ol.appendChild(li);
+});
+function menu(o){$('#menu').classList.toggle('open',o);if(o){const c=$('#menu li.cur button');c&&c.scrollIntoView({block:'center'});}}
+$('#menu').addEventListener('click',e=>{if(e.target.id==='menu')menu(false);});
+$('#bx').addEventListener('click',()=>menu(false));
+$('#bp').addEventListener('click',prev);
+$('#bn').addEventListener('click',next);
+$('#bm').addEventListener('click',()=>menu(true));
+$('#bf').addEventListener('click',fs);
+$('#rot button').addEventListener('click',()=>document.body.classList.add('rotok'));
+
+/* start */
+const pick=()=>{const m=/^#slide-(\d+)$/.exec(location.hash);return m?+m[1]-1:0;};
+show(pick(),1,false);
+addEventListener('hashchange',()=>{const k=pick();if(k!==cur)show(k,k>cur?1:-1,false);});
+if(/github\.io$/.test(location.hostname)&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+}
+
+</script>
+</body>
+</html>
